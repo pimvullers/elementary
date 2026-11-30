@@ -13,6 +13,8 @@ LICENSE="GPL-3"
 SLOT="0"
 KEYWORDS="amd64"
 
+S="${WORKDIR}/panel-sound-${PV}"
+
 RDEPEND="
 	dev-libs/glib:2
 	<dev-libs/granite-7:0
