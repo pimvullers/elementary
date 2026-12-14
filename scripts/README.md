@@ -1,46 +1,60 @@
-# GitHub release checker
+# Upstream release checker
 
-`check_github_releases.py` compares the latest stable GitHub Release for each
-detected upstream repository with the newest stable ebuild version in this
-overlay. It uses only the Python standard library.
+`check_updates.py` compares package ebuilds with stable upstream releases from
+GitHub and GitLab. The implementation uses only the Python standard library.
+Packages under `virtual/`, package names ending in `-meta`, and live `9999`
+ebuilds are skipped.
 
 ## Running the checker
 
 From the repository root, run:
 
 ```sh
-python3 scripts/check_github_releases.py
+python3 scripts/check_updates.py
 ```
 
 The checker prints a Markdown report to stdout. To save it:
 
 ```sh
-python3 scripts/check_github_releases.py --output /tmp/release-report.md
+python3 scripts/check_updates.py --output /tmp/release-report.md
 ```
 
 Useful options:
 
 - `--root PATH` checks another overlay directory. By default, the script finds
   the repository root from its own location.
-- `--timeout SECONDS` sets the timeout for each GitHub request (default: 20).
+- `--timeout SECONDS` sets the timeout for each request (default: 20).
+- `--provider github` or `--provider gitlab` limits checks to one provider.
+  Repeat the option to select both explicitly.
 
-The checker needs network access to GitHub. It reports ebuilds with newer
-upstream releases, repositories without a stable release, packages whose
-upstream could not be detected, and requests or version comparisons that need
-review. A nonzero exit status indicates an error, an ambiguous upstream
-mapping, or an uncomparable version; update entries alone do not fail the run.
+`check_github_releases.py` remains available as a GitHub-only compatibility
+entry point.
 
-Only GitHub upstreams discovered from an ebuild's `HOMEPAGE` or `SRC_URI`, or
-from the package's GitHub `remote-id` in `metadata.xml`, can be checked. Add or
-correct this metadata when an upstream repository is missing. If a package
-references multiple GitHub repositories and the script cannot identify which
-is the upstream, review its mapping rather than assuming a dependency is the
-package source.
+The checker reports available updates, packages without a supported upstream,
+ambiguous upstream mappings, upstreams without stable releases, and requests
+or version comparisons that need review. A nonzero exit status indicates an
+error, ambiguous mapping, or uncomparable version; update entries alone do not
+fail the run.
 
-The checker compares numeric release tags, including a leading `v`, and ignores
-Gentoo `-rN` ebuild revisions. It skips live `9999` ebuilds and prerelease
-GitHub releases. Packages with different upstream and ebuild versioning schemes
-may need a specific comparison rule and a corresponding test.
+## Upstream and release selection
+
+Supported GitHub and GitLab upstreams are discovered from ebuild `HOMEPAGE` and
+`SRC_URI` values and from supported `remote-id` entries in `metadata.xml`.
+`HOMEPAGE` is preferred as the package's primary upstream; if multiple projects
+are found, matching source or metadata references are used to resolve them.
+Unresolved ambiguity is reported instead of selecting an arbitrary project.
+
+GitHub single-slot packages use the GitHub latest-release page. For multi-slot
+packages the checker reads up to 100 public GitHub Releases and matches each
+slot against the newest stable release with the same upstream major version.
+GitLab release data comes from the public Releases API; upcoming releases and
+recognized prerelease tags are ignored. Multi-slot GitLab packages use the
+same-major matching rule.
+
+Version comparison ignores Gentoo `-rN` ebuild revisions and accepts numeric
+tags with an optional leading `v`. Packages with different upstream and
+ebuild versioning schemes may need a specific comparison rule and a
+corresponding test.
 
 ## Running the tests
 
@@ -50,27 +64,29 @@ Run the focused standard-library test suite from the repository root:
 python3 -m unittest discover -s scripts -p 'test_*.py' -v
 ```
 
-The tests do not access the network. They cover version comparison, GitHub
-repository discovery, stable ebuild selection, release-date parsing, and
-Markdown report output.
+The tests do not access the network. They cover version comparison, GitHub and
+GitLab discovery, virtual and `-meta` exclusions, stable ebuild selection per
+slot, provider release filtering, multi-slot release matching, and Markdown
+report output.
 
 ## Maintaining the checker
 
-- Add or update tests in `test_check_github_releases.py` when changing version
-  parsing, upstream discovery, release lookup, or report formatting. Prefer
-  small deterministic tests; mock network responses if adding coverage for
-  HTTP behavior.
-- Keep upstream matching conservative. Do not select an arbitrary GitHub URL
-  when multiple repositories are found; report the ambiguity for manual
-  inspection.
-- Keep GitHub requests bounded with a timeout and a modest worker count.
-  Avoid authenticated API calls: this checker uses public release pages and
-  requires no token.
+- Add or update tests in `test_check_updates.py` when changing version parsing,
+  upstream discovery, provider behavior, or report formatting. Mock HTTP
+  responses for deterministic provider tests.
+- When adding a provider, add its host and `remote-id` mappings in
+  `update_checker/common.py`, implement its release fetcher under
+  `update_checker/providers/`, and register the fetcher in `cli.py`.
+- Keep upstream matching conservative. Do not select an arbitrary project
+  when multiple supported repositories are found; report the ambiguity for
+  manual inspection.
+- Keep requests bounded with a timeout and modest worker count. Public GitHub
+  and GitLab release data requires no API token.
 - Preserve explicit failure reporting. A failed request or uncomparable tag
   should not be reported as an up-to-date package.
-- Re-run both the tests and the checker after changes:
+- Re-run the tests and the generic checker after changes:
 
   ```sh
   python3 -m unittest discover -s scripts -p 'test_*.py' -v
-  python3 scripts/check_github_releases.py
+  python3 scripts/check_updates.py
   ```
