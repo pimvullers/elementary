@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -26,7 +26,7 @@ DEPEND="
 	dev-libs/libgee:0.8[introspection]
 	gui-libs/gtk:4[introspection]
 	!>=dev-libs/granite-7:0
-	demo? ( media-libs/libshumate:1.0 )
+	demo? ( media-libs/libshumate:1.0[introspection,vala] )
 "
 RDEPEND="${DEPEND}"
 
