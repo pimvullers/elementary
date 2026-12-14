@@ -1,0 +1,15 @@
+BDEPEND=|| ( dev-lang/vala:0.56[vapigen(+)] ) dev-util/wayland-scanner virtual/pkgconfig >=dev-vcs/git-1.8.2.1[curl] >=app-portage/elt-patches-20250306 app-arch/xz-utils virtual/pkgconfig >=dev-build/meson-1.2.3 app-alternatives/ninja virtual/pkgconfig
+DEFINED_PHASES=compile configure install postinst postrm preinst prepare test unpack
+DEPEND=app-accessibility/at-spi2-core:2 app-i18n/ibus dev-db/sqlite:3 >=dev-libs/glib-2.78:2 dev-libs/granite:7 dev-libs/libgee:0.8 dev-libs/wayland gnome-base/gnome-desktop:4 gui-libs/gtk:4[wayland] x11-libs/gdk-pixbuf:2 x11-libs/libXext >=x11-wm/mutter-50 <x11-wm/mutter-52 systemd? ( sys-apps/systemd )
+DESCRIPTION=Pantheon's Window Manager
+EAPI=8
+HOMEPAGE=https://github.com/elementary/gala
+IDEPEND=dev-util/desktop-file-utils x11-misc/shared-mime-info
+INHERIT=git-r3 gnome2 systemd meson vala
+IUSE=systemd
+LICENSE=GPL-3
+PROPERTIES=live
+RDEPEND=app-accessibility/at-spi2-core:2 app-i18n/ibus dev-db/sqlite:3 >=dev-libs/glib-2.78:2 dev-libs/granite:7 dev-libs/libgee:0.8 dev-libs/wayland gnome-base/gnome-desktop:4 gui-libs/gtk:4[wayland] x11-libs/gdk-pixbuf:2 x11-libs/libXext >=x11-wm/mutter-50 <x11-wm/mutter-52 systemd? ( sys-apps/systemd )
+SLOT=0
+_eclasses_=git-r3	989af4eb6ad3debdfcccb7cdedf6fd39	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	libtool	6a96cd90e5da8c7c615015479f46f1a4	gnome.org	e1b4f392dbfedfb8974b71b017937f08	xdg-utils	42869b3c8d86a70ef3cf75165a395e09	gnome2-utils	a8cf148ec7f5ae0b1f1d33ae5f7f9e88	xdg	3ef49a87c52c8b77c476351195dfe575	gnome2	26fd01914b36038dc8e964ff4bd03a95	systemd	a964c0cbe818b5729da1dbfcee5be861	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	python-utils-r1	cbe123a11188819ffec431de2c5f2d5a	sysroot	4c36abaf94ebd3ab32f8abea9a444121	rust-toolchain	76468983281b0a7fc167ca224f84ecfd	meson	f990f5a3b7a6d0e70ea5571a03a763dd	vala	b2f2aa400d77b841d952dda847e24d53
+_md5_=71a0e3a1034f9f4d03be5e6d7c2cf7e9

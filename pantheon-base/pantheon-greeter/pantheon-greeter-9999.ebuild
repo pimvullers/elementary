@@ -7,7 +7,8 @@ inherit git-r3 gnome2 meson vala
 
 DESCRIPTION="LightDM Greeter for Pantheon"
 HOMEPAGE="https://github.com/elementary/greeter"
-EGIT_REPO_URI="https://github.com/elementary/greeter"
+EGIT_REPO_URI="https://github.com/elementary/greeter.git"
+EGIT_BRANCH="main"
 SRC_URI=""
 
 LICENSE="GPL-3"
@@ -16,14 +17,12 @@ KEYWORDS=""
 
 RDEPEND="
 	dev-libs/glib:2
-	<dev-libs/granite-7:0
-	dev-libs/libgee:0.8
-	gui-libs/libhandy:1
+	dev-libs/granite:7
+	dev-libs/wayland
+	gui-libs/gtk:4[wayland]
+	gui-libs/libadwaita:1
 	sys-apps/accountsservice
-	gnome-base/gnome-desktop:3
-	x11-libs/gdk-pixbuf:2
-	x11-libs/gtk+:3
-	x11-misc/lightdm[introspection,vala]
+	>=x11-misc/lightdm-1.30.0[introspection,vala]
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
