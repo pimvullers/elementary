@@ -1,0 +1,157 @@
+--- a/meson.build
++++ b/meson.build
+@@ -13,7 +13,6 @@
+ granite_dep = dependency('granite-7', version: '>= 7.0.0')
+ gtk_dep = dependency('gtk4', version: '>=4.20')
+ gdk_pixbuf_dep = dependency('gdk-pixbuf-2.0')
+ gexiv2_dep = dependency('gexiv2')
+-pk_dep = dependency('packagekit-glib2')
+ i18n = import('i18n')
+ gettext_name = meson.project_name()
+ 
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -11,7 +11,6 @@
+     'Backends/PowerProfilesSync.vala',
+     'Backends/PrefersColorSchemeSettings.vala',
+-    'Backends/SystemUpdate/PackageKit.vala',
+     'Backends/SystemUpdate/SystemDSystemUpdate.vala',
+     'Backends/SystemUpdate/SystemUpdate.vala',
+     'Backends/SystemUpdate/SystemUpdateProvider.vala',
+     'DBus/DesktopIntegration.vala',
+@@ -43,10 +42,9 @@
+         granite_dep,
+         gdk_pixbuf_dep,
+         gexiv2_dep,
+         libgeoclue_dep,
+         m_dep,
+-        pk_dep
+     ],
+     vala_args: args,
+     install: true,
+ )
+--- a/src/Backends/SystemUpdate/SystemUpdateProvider.vala
++++ b/src/Backends/SystemUpdate/SystemUpdateProvider.vala
+@@ -9,7 +9,6 @@
+     public struct UpdateDetails {
+         string[] packages;
+         uint64 size;
+-        Pk.Info[] info;
+     }
+ 
+     public signal void state_changed ();
+--- a/src/Backends/SystemUpdate/SystemDSystemUpdate.vala
++++ b/src/Backends/SystemUpdate/SystemDSystemUpdate.vala
+@@ -25,5 +25,4 @@
+         update_details = {
+             {},
+-            0,
+-            {}
++            0
+         };
+@@ -55,8 +54,7 @@
+         if (new_version != null) {
+             update_details = {
+                 { new_version },
+-                0,
+-                { Pk.Info.IMPORTANT }
++                0
+             };
+ 
+             update_state (AVAILABLE);
+--- a/src/Backends/SystemUpdate/SystemUpdate.vala
++++ b/src/Backends/SystemUpdate/SystemUpdate.vala
+@@ -14,9 +14,6 @@
+     construct {
+         if (SettingsDaemon.Utils.is_sysupdate ()) {
+             provider = new SystemDSystemUpdate ();
+-        } else {
+-            provider = new PackageKit ();
++            provider.state_changed.connect (() => state_changed ());
+         }
+-
+-        provider.state_changed.connect (() => state_changed ());
+     }
+ 
+     public async void check_for_updates (bool force, bool notify) throws DBusError, IOError {
+--- a/src/Utils/PkUtils.vala
++++ b/src/Utils/PkUtils.vala
+@@ -17,77 +16,0 @@
+-
+-    public static unowned string status_to_title (Pk.Status status) {
+-        // From https://github.com/elementary/appcenter/blob/master/src/Core/ChangeInformation.vala#L51
+-        switch (status) {
+-            case Pk.Status.SETUP:
+-                return _("Starting");
+-            case Pk.Status.WAIT:
+-                return _("Waiting");
+-            case Pk.Status.RUNNING:
+-                return _("Running");
+-            case Pk.Status.QUERY:
+-                return _("Querying");
+-            case Pk.Status.INFO:
+-                return _("Getting information");
+-            case Pk.Status.REMOVE:
+-                return _("Removing packages");
+-            case Pk.Status.DOWNLOAD:
+-                return _("Downloading");
+-            case Pk.Status.REFRESH_CACHE:
+-                return _("Refreshing software list");
+-            case Pk.Status.UPDATE:
+-                return _("Installing updates");
+-            case Pk.Status.CLEANUP:
+-                return _("Cleaning up packages");
+-            case Pk.Status.OBSOLETE:
+-                return _("Obsoleting packages");
+-            case Pk.Status.DEP_RESOLVE:
+-                return _("Resolving dependencies");
+-            case Pk.Status.SIG_CHECK:
+-                return _("Checking signatures");
+-            case Pk.Status.TEST_COMMIT:
+-                return _("Testing changes");
+-            case Pk.Status.COMMIT:
+-                return _("Committing changes");
+-            case Pk.Status.REQUEST:
+-                return _("Requesting data");
+-            case Pk.Status.FINISHED:
+-                return _("Finished");
+-            case Pk.Status.CANCEL:
+-                return _("Cancelling");
+-            case Pk.Status.DOWNLOAD_REPOSITORY:
+-                return _("Downloading repository information");
+-            case Pk.Status.DOWNLOAD_PACKAGELIST:
+-                return _("Downloading list of packages");
+-            case Pk.Status.DOWNLOAD_FILELIST:
+-                return _("Downloading file lists");
+-            case Pk.Status.DOWNLOAD_CHANGELOG:
+-                return _("Downloading lists of changes");
+-            case Pk.Status.DOWNLOAD_GROUP:
+-                return _("Downloading groups");
+-            case Pk.Status.DOWNLOAD_UPDATEINFO:
+-                return _("Downloading update information");
+-            case Pk.Status.REPACKAGING:
+-                return _("Repackaging files");
+-            case Pk.Status.LOADING_CACHE:
+-                return _("Loading cache");
+-            case Pk.Status.SCAN_APPLICATIONS:
+-                return _("Scanning applications");
+-            case Pk.Status.GENERATE_PACKAGE_LIST:
+-                return _("Generating package lists");
+-            case Pk.Status.WAITING_FOR_LOCK:
+-                return _("Waiting for package manager lock");
+-            case Pk.Status.WAITING_FOR_AUTH:
+-                return _("Waiting for authentication");
+-            case Pk.Status.SCAN_PROCESS_LIST:
+-                return _("Updating running applications");
+-            case Pk.Status.CHECK_EXECUTABLE_FILES:
+-                return _("Checking applications in use");
+-            case Pk.Status.CHECK_LIBRARIES:
+-                return _("Checking libraries in use");
+-            case Pk.Status.COPY_FILES:
+-                return _("Copying files");
+-            case Pk.Status.INSTALL:
+-            default:
+-                return _("Installing");
+-        }
+-    }
+ }

@@ -16,22 +16,21 @@ SLOT="0"
 KEYWORDS="amd64"
 
 RDEPEND="
+	>=dev-libs/glib-2.68:2
+	dev-libs/granite:7
 	dev-libs/libical[glib]
-	gnome-extra/evolution-data-server
-	media-libs/clutter:1.0
-	media-libs/clutter-gtk:1.0
-	media-libs/libchamplain:0.12[gtk]
+	dev-libs/libportal[gtk]
+	>=gnome-extra/evolution-data-server-3.46
+	media-libs/libshumate:1.0
 	sci-geosciences/geocode-glib:2
 	app-misc/geoclue:2.0
-	gui-libs/libhandy:1
-	dev-libs/glib:2
-	<dev-libs/granite-7:0
-	x11-libs/gtk+:3
-	dev-libs/libportal[gtk]
+	gui-libs/gtk:4
+	gui-libs/libadwaita:1
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
 	$(vala_depend)
+	sys-devel/gettext
 	virtual/pkgconfig
 "
 

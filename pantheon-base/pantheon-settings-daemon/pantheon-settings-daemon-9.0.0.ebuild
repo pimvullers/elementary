@@ -17,7 +17,7 @@ KEYWORDS="amd64"
 IUSE="systemd"
 
 RDEPEND="
-	<dev-libs/granite-7:0
+	dev-libs/granite:7
 	dev-libs/glib:2
 	app-misc/geoclue:2.0
 	media-libs/gexiv2:0
@@ -25,6 +25,7 @@ RDEPEND="
 	sys-apps/dbus
 	sys-apps/fwupd[introspection]
 	systemd? ( sys-apps/systemd )
+	gui-libs/gtk:4
 	x11-libs/gdk-pixbuf:2
 "
 DEPEND="${RDEPEND}"
@@ -34,7 +35,7 @@ BDEPEND="
 "
 
 src_prepare() {
-	eapply "${FILESDIR}/${PN}-8.5.0_drop_packagekit.patch"
+	eapply "${FILESDIR}/${PN}-9.0.0_drop_packagekit.patch"
 	eapply_user
 	vala_setup
 }

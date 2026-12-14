@@ -1,0 +1,36 @@
+--- a/meson.build
++++ b/meson.build
+@@ -60,1 +60,3 @@
+-subdir('wayland-sessions')
++if get_option('wayland')
++    subdir('wayland-sessions')
++endif
+--- a/meson_options.txt
++++ b/meson_options.txt
+@@ -16,2 +16,5 @@
+ option('x11', type: 'boolean', value: false,
+        description: 'Install X11 session')
++
++option('wayland', type: 'boolean', value: false,
++       description: 'Install Wayland session')
+--- a/session/meson.build
++++ b/session/meson.build
+@@ -20,16 +20,18 @@
+ endif
+ 
++if get_option('wayland')
+ wayland_session_components = [
+   'gala-wayland',
+   gsd_components
+ ]
+ 
+ wayland_session_configuration = configuration_data()
+ wayland_session_configuration.set('SESSION_COMPONENTS', ';'.join(wayland_session_components))
+ 
+ configure_file(
+   input: 'pantheon-wayland.session.in',
+   output: '@BASENAME@',
+   configuration: wayland_session_configuration,
+   install_dir: datadir / 'gnome-session' / 'sessions'
+ )
++endif

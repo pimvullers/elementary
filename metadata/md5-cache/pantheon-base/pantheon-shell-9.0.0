@@ -1,0 +1,17 @@
+BDEPEND=dev-util/desktop-file-utils >=app-portage/elt-patches-20250306 app-arch/xz-utils >=dev-build/meson-1.2.3 app-alternatives/ninja virtual/pkgconfig
+DEFINED_PHASES=compile configure install postinst postrm preinst prepare test
+DESCRIPTION=Pantheon DE shell
+EAPI=8
+HOMEPAGE=https://github.com/elementary/session-settings
+IDEPEND=dev-util/desktop-file-utils x11-misc/shared-mime-info
+INHERIT=gnome2 meson
+IUSE=accessibility gnome-keyring ssh-agent systemd wayland X
+KEYWORDS=amd64
+LICENSE=metapackage
+PDEPEND=pantheon-base/pantheon-settings
+RDEPEND=accessibility? ( app-accessibility/orca ) gnome-base/gnome-session gnome-base/gnome-settings-daemon gnome-base/gsettings-desktop-schemas gnome-keyring? ( gnome-base/gnome-keyring[ssh-agent?] ) pantheon-base/applications-menu pantheon-base/bluetooth-daemon pantheon-base/pantheon-dock pantheon-base/pantheon-settings-daemon pantheon-base/switchboard-plug-parental-controls pantheon-base/wingpanel pantheon-extra/pantheon-agent-polkit x11-misc/xdg-user-dirs-gtk x11-wm/gala
+REQUIRED_USE=ssh-agent? ( gnome-keyring )
+SLOT=0
+SRC_URI=https://github.com/elementary/session-settings/archive/9.0.0.tar.gz -> pantheon-shell-9.0.0.tar.gz
+_eclasses_=eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	flag-o-matic	fd3558f73f6503093adee69adf41020d	gnome.org	e1b4f392dbfedfb8974b71b017937f08	gnome2	26fd01914b36038dc8e964ff4bd03a95	gnome2-utils	a8cf148ec7f5ae0b1f1d33ae5f7f9e88	libtool	6a96cd90e5da8c7c615015479f46f1a4	meson	f990f5a3b7a6d0e70ea5571a03a763dd	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	python-utils-r1	cbe123a11188819ffec431de2c5f2d5a	rust-toolchain	76468983281b0a7fc167ca224f84ecfd	sysroot	4c36abaf94ebd3ab32f8abea9a444121	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	xdg	3ef49a87c52c8b77c476351195dfe575	xdg-utils	42869b3c8d86a70ef3cf75165a395e09
+_md5_=58734c235da8bd00a4c9c4004da8c9b0

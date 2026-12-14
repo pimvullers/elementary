@@ -24,12 +24,12 @@ RDEPEND="
 	dev-libs/libportal[gtk]
 	net-libs/webkit-gtk:4.1
 	>=gnome-extra/evolution-data-server-3.58[vala]
-	x11-libs/gtk+:3"
+	x11-libs/gtk+:3
+"
 DEPEND="${RDEPEND}"
 BDEPEND="$(vala_depend)"
 
 src_prepare() {
-	eapply "${FILESDIR}/eds-358.patch"
 	rm "${S}/vapi/camel-1.2.vapi"
 
 	eapply_user
