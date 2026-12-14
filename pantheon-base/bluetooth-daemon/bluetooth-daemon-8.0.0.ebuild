@@ -15,8 +15,8 @@ KEYWORDS="amd64"
 
 RDEPEND="
 	dev-libs/glib:2
-	<dev-libs/granite-7:0
-	x11-libs/gtk+:3
+	>=dev-libs/granite-7.7.0:7
+	gui-libs/gtk:4
 "
 DEPEND="${RDEPEND}
 	$(vala_depend)
