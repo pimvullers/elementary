@@ -1,0 +1,55 @@
+diff --git a/meson.build b/meson.build
+index 7f6f7a3..fbc28c7 100644
+--- a/meson.build
++++ b/meson.build
+@@ -28,7 +28,6 @@ if meson.get_compiler('vala').version().version_compare('>=0.56.1')
+     ]
+ endif
+ 
+-pantheon_wayland_dep = dependency('pantheon-wayland-1')
+ x11_dep = dependency('x11')
+ 
+ add_project_arguments(
+diff --git a/src/meson.build b/src/meson.build
+index 9d651c1..49a7fcd 100644
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -29,7 +29,6 @@ executable(
+         gio_dep,
+         granite_dep,
+         gtk_deps,
+-        pantheon_wayland_dep,
+         x11_dep
+     ],
+     install: true,
+diff --git a/src/PortalDialog.vala b/src/PortalDialog.vala
+index 06df789..1568722 100644
+--- a/src/PortalDialog.vala
++++ b/src/PortalDialog.vala
+@@ -4,7 +4,7 @@
+  * SPDX-License-Identifier: LGPL-2.1-or-later
+  */
+ 
+-public class PortalDialog : Gtk.Window, PantheonWayland.ExtendedBehavior {
++public class PortalDialog : Gtk.Window {
+     /**
+      * The {@link PortalDialog.ResponseType} that has been selected by the user
+      */
+@@ -143,9 +143,6 @@ public class PortalDialog : Gtk.Window, PantheonWayland.ExtendedBehavior {
+             } catch (Error e) {
+                 warning ("Failed to associate portal window with parent '%s': %s", parent_handle, e.message);
+-                make_sticky ();
+             }
+-        } else {
+-            make_sticky ();
+         }
+     }
+ 
+@@ -181,7 +178,0 @@ public class PortalDialog : Gtk.Window, PantheonWayland.ExtendedBehavior {
+-    private void make_sticky () {
+-        child.realize.connect (() => {
+-            connect_to_shell ();
+-            make_centered ();
+-            set_keep_above ();
+-        });
+-    }

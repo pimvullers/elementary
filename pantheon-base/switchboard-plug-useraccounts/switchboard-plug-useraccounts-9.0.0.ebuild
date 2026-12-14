@@ -5,7 +5,7 @@ EAPI=8
 
 inherit meson vala
 
-DESCRIPTION="Switchboard User Accounts Plug."
+DESCRIPTION="Switchboard User Accounts Plug"
 HOMEPAGE="https://github.com/elementary/settings-useraccounts"
 SRC_URI="https://github.com/elementary/settings-useraccounts/archive/${PV}.tar.gz -> ${P}.tar.gz"
 
@@ -17,13 +17,13 @@ KEYWORDS="amd64"
 
 RDEPEND="
 	dev-libs/glib:2
-	dev-libs/granite:7
+	>=dev-libs/granite-7.4.0:7
 	dev-libs/libgee:0.8
 	dev-libs/libpwquality
 	gnome-base/gnome-desktop:4
 	pantheon-base/switchboard:3
 	sys-apps/accountsservice
-	gui-libs/gtk:4
+	>=gui-libs/gtk-4.10:4
 	gui-libs/libadwaita:1
 "
 DEPEND="${RDEPEND}

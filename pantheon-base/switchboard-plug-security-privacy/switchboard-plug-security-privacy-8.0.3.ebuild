@@ -5,7 +5,7 @@ EAPI=8
 
 inherit gnome2 meson vala
 
-DESCRIPTION="Configure various aspects of the security of the system."
+DESCRIPTION="Configure various aspects of the security of the system"
 HOMEPAGE="https://github.com/elementary/settings-security-privacy"
 SRC_URI="https://github.com/elementary/settings-security-privacy/archive/${PV}.tar.gz -> ${P}.tar.gz"
 
@@ -20,7 +20,7 @@ RDEPEND="
 	dev-libs/granite:7
 	pantheon-base/switchboard:3
 	sys-auth/polkit
-	gui-libs/gtk:4
+	>=gui-libs/gtk-4.10:4
 "
 DEPEND="${RDEPEND}
 	$(vala_depend)

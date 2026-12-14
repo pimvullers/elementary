@@ -21,7 +21,8 @@ RDEPEND="
 	dev-libs/libgudev
 	dev-libs/libwacom
 	pantheon-base/switchboard:3
-	x11-libs/gtk+:3
+	gui-libs/gtk:4
+	gui-libs/libadwaita:1
 "
 DEPEND="${RDEPEND}
 	$(vala_depend)
