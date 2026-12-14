@@ -23,6 +23,7 @@ RDEPEND="
 	dev-libs/libxml2
 	pantheon-base/switchboard:3
 	gui-libs/gtk:4
+	x11-misc/xkeyboard-config
 "
 
 DEPEND="${RDEPEND}

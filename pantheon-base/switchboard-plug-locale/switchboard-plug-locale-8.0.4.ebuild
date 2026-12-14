@@ -5,7 +5,7 @@ EAPI=8
 
 inherit gnome2 meson vala
 
-DESCRIPTION="Adjust Locale settings using Switchboard."
+DESCRIPTION="Adjust Locale settings using Switchboard"
 HOMEPAGE="https://github.com/elementary/settings-locale"
 SRC_URI="https://github.com/elementary/settings-locale/archive/${PV}.tar.gz -> ${P}.tar.gz"
 
@@ -17,14 +17,14 @@ KEYWORDS="amd64"
 
 RDEPEND="
 	app-i18n/ibus[vala]
-	dev-libs/glib:2
+	>=dev-libs/glib-2.74:2
 	dev-libs/granite:7
 	gnome-base/gnome-desktop:4
 	pantheon-base/switchboard:3
 	sys-apps/accountsservice
 	sys-auth/polkit
 	gui-libs/gtk:4
-	gui-libs/libadwaita:1
+	>=gui-libs/libadwaita-1.4:1
 "
 DEPEND="${RDEPEND}
 	$(vala_depend)

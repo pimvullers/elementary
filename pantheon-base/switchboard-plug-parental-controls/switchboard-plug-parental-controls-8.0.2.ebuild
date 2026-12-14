@@ -19,7 +19,7 @@ IUSE="systemd"
 RDEPEND="
 	!pantheon-base/switchboard-plug-parental-controls:0
 	dev-libs/glib:2
-	dev-libs/granite:7
+	>=dev-libs/granite-7.4.0:7
 	dev-libs/libgee:0.8
 	dev-libs/malcontent
 	pantheon-base/switchboard:3
