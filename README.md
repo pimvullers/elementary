@@ -29,6 +29,12 @@ Install the meta package to pull in the Pantheon desktop environment (you can tw
 The `minimal` USE flag is enabled by default, so the default install omits the optional desktop applications. To include them, disable `minimal`:
 > `USE="-minimal" emerge -va pantheon-meta`
 
+## Checking upstream GitHub releases
+
+Run `python3 scripts/check_github_releases.py` to compare packaged ebuild
+versions with the latest stable GitHub Releases. The Markdown report is printed
+to stdout; pass `--output path/to/report.md` to save it to a file.
+
 ## Reporting bugs/issues
 
 For installation issues, and Gentoo integration problems, please use this repository's [issues page](https://github.com/pimvullers/elementary/issues).
