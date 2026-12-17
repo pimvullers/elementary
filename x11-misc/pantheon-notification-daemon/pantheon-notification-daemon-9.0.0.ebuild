@@ -17,14 +17,16 @@ KEYWORDS="amd64"
 
 RDEPEND="
 	dev-libs/glib:2
-	<dev-libs/granite-7:0
-	gui-libs/libhandy:1
-	media-libs/libcanberra-gtk3
-	x11-libs/gtk+:3
+	>=dev-libs/granite-7.7.0:7
+	dev-libs/wayland
+	gui-libs/gtk:4[wayland]
+	gui-libs/libadwaita:1
+	media-libs/libcanberra
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
 	$(vala_depend)
+	dev-util/wayland-scanner
 	sys-devel/gettext
 	virtual/pkgconfig
 "

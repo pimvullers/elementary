@@ -17,10 +17,10 @@ KEYWORDS="amd64"
 
 RDEPEND="
 	dev-libs/glib:2
-	dev-libs/granite:7
+	>=dev-libs/granite-7.7.0:7
 	media-libs/gexiv2[vala]
 	pantheon-base/switchboard:3
-	gui-libs/gtk:4
+	>=gui-libs/gtk-4.22:4
 	gui-libs/libadwaita:1
 "
 DEPEND="${RDEPEND}

@@ -18,10 +18,10 @@ IUSE="examples"
 
 RDEPEND="
 	>=dev-libs/glib-2.32:2
-	dev-libs/granite:7
+	>=dev-libs/granite-7.7.0:7
 	dev-libs/libgee:0.8
-	media-libs/clutter-gtk
-	>=x11-libs/gtk+-3.10:3
+	>=gui-libs/gtk-4.20:4
+	>=gui-libs/libadwaita-1.4:1
 "
 DEPEND="${RDEPEND}
 	$(vala_depend)

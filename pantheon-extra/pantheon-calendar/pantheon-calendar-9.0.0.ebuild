@@ -19,17 +19,15 @@ RDEPEND="
 	app-misc/geoclue:2.0
 	dev-libs/folks
 	dev-libs/glib:2
-	<dev-libs/granite-7:0
+	>=dev-libs/granite-7.7.0:7
 	dev-libs/libgee:0.8
-	dev-libs/libical
+	dev-libs/libical[glib,vala]
 	dev-libs/libportal[gtk]
-	gnome-extra/evolution-data-server
-	gui-libs/libhandy:1
-	media-libs/clutter:1.0
-	media-libs/clutter-gtk:1.0
-	media-libs/libchamplain:0.12[gtk,vala]
+	>=gnome-extra/evolution-data-server-3.46.4[vala]
+	media-libs/libshumate:1.0
 	sci-geosciences/geocode-glib:2
-	x11-libs/gtk+:3
+	>=gui-libs/gtk-4.20:4
+	gui-libs/libadwaita:1
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
