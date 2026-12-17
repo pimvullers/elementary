@@ -33,3 +33,14 @@ move pantheon-base/pantheon-greeter pantheon-base/greeter
 move pantheon-base/pantheon-shell pantheon-base/session-settings
 move pantheon-base/pantheon-settings pantheon-base/default-settings
 move pantheon-base/pantheon-settings-daemon pantheon-base/settings-daemon
+move pantheon-extra/contract-print pantheon-extra/print
+move pantheon-extra/pantheon-calculator pantheon-extra/calculator
+move pantheon-extra/pantheon-calendar pantheon-extra/calendar
+move pantheon-extra/pantheon-camera pantheon-extra/camera
+move pantheon-extra/pantheon-mail pantheon-extra/mail
+move pantheon-extra/pantheon-maps pantheon-extra/maps
+move pantheon-extra/pantheon-music pantheon-extra/music
+move pantheon-extra/pantheon-photos pantheon-extra/photos
+move pantheon-extra/pantheon-screenshot pantheon-extra/screenshot
+move pantheon-extra/pantheon-tasks pantheon-extra/tasks
+move pantheon-extra/pantheon-videos pantheon-extra/videos

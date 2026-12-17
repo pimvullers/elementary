@@ -22,7 +22,7 @@ RDEPEND="
 	)
 	cups? (
 		pantheon-base/settings-printers:3
-		pantheon-extra/contract-print
+		pantheon-extra/print
 	)
 	input_devices_wacom? (
 		pantheon-base/settings-wacom:3
@@ -31,17 +31,17 @@ RDEPEND="
 	!minimal? (
 		app-editors/pantheon-code
 		pantheon-extra/bookworm
-		pantheon-extra/pantheon-calculator
-		pantheon-extra/pantheon-calendar
-		pantheon-extra/pantheon-camera
-		pantheon-extra/pantheon-mail
-		pantheon-extra/pantheon-maps
-		pantheon-extra/pantheon-music
-		pantheon-extra/pantheon-photos
-		pantheon-extra/pantheon-screenshot
-		pantheon-extra/pantheon-tasks
+		pantheon-extra/calculator
+		pantheon-extra/calendar
+		pantheon-extra/camera
+		pantheon-extra/mail
+		pantheon-extra/maps
+		pantheon-extra/music
+		pantheon-extra/photos
+		pantheon-extra/screenshot
+		pantheon-extra/tasks
 		pantheon-extra/pantheon-tweaks
-		pantheon-extra/pantheon-videos
+		pantheon-extra/videos
 		pantheon-extra/shortcut-overlay
 		pantheon-extra/pantheon-agent-geoclue2
 		pantheon-extra/pantheon-agent-polkit
