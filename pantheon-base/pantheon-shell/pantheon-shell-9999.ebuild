@@ -1,0 +1,61 @@
+# Copyright 2021 Gentoo Foundation
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+inherit git-r3 gnome2 meson
+
+DESCRIPTION="Pantheon DE shell"
+HOMEPAGE="https://github.com/elementary/session-settings"
+EGIT_REPO_URI="https://github.com/elementary/session-settings.git"
+EGIT_BRANCH="main"
+SRC_URI=""
+
+LICENSE="metapackage"
+SLOT="0"
+KEYWORDS=""
+IUSE="accessibility gnome-keyring ssh-agent systemd"
+REQUIRED_USE="ssh-agent? ( gnome-keyring )"
+
+RDEPEND="
+	accessibility? ( app-accessibility/orca )
+	gnome-base/gnome-session
+	gnome-base/gnome-settings-daemon
+	gnome-base/gsettings-desktop-schemas
+	gnome-keyring? ( gnome-base/gnome-keyring[ssh-agent?] )
+	pantheon-base/applications-menu
+	pantheon-base/bluetooth-daemon
+	pantheon-base/pantheon-dock
+	pantheon-base/pantheon-settings-daemon
+	pantheon-base/switchboard-plug-parental-controls
+	pantheon-base/wingpanel
+	pantheon-extra/pantheon-agent-polkit
+	x11-misc/xdg-user-dirs-gtk
+	x11-wm/gala
+"
+BDEPEND="dev-util/desktop-file-utils"
+
+PDEPEND="
+	pantheon-base/pantheon-settings
+"
+
+src_prepare() {
+	eapply_user
+
+	use accessibility || sed -i -e "/'orca',/d" -e "/orca/d" \
+		meson.build session/meson.build
+	use gnome-keyring || sed -i \
+		-e "/'gnome-keyring-daemon'/d" \
+		-e "/'gcr-ssh-agent'/d" \
+		-e "/gnome_keyring/d" \
+		-e "/gnome-keyring-/d" \
+		meson.build session/meson.build
+}
+
+src_configure() {
+	local emesonargs=(
+		-Dsystemd=$(usex systemd true false)
+	)
+
+	meson_src_configure
+}

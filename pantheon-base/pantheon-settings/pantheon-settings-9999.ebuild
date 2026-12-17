@@ -1,0 +1,42 @@
+# Copyright 1999-2019 Gentoo Foundation
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+inherit git-r3 gnome2 meson
+
+DESCRIPTION="Default settings for the Pantheon Desktop Environment"
+HOMEPAGE="https://github.com/elementary/default-settings"
+EGIT_REPO_URI="https://github.com/elementary/default-settings.git"
+EGIT_BRANCH="main"
+SRC_URI=""
+
+LICENSE="GPL-2+"
+SLOT="0"
+KEYWORDS=""
+
+RDEPEND="
+	x11-themes/elementary-icons-theme
+	x11-themes/elementary-sound-theme
+	x11-themes/elementary-theme
+	x11-themes/elementary-wallpapers
+	media-fonts/open-sans
+	media-fonts/roboto
+	pantheon-base/pantheon-settings-daemon
+	sys-apps/dbus
+	sys-auth/polkit
+	sys-apps/accountsservice
+"
+
+src_prepare() {
+	eapply_user
+
+	eapply "${FILESDIR}/6.0.0-drop_test_page.patch"
+}
+
+src_configure() {
+	local emesonargs=(
+		-Dappcenter-flatpak=false
+	)
+	meson_src_configure
+}

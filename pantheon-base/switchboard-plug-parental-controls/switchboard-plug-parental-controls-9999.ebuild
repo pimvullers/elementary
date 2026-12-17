@@ -1,0 +1,46 @@
+# Copyright 1999-2020 Gentoo Foundation
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+inherit git-r3 gnome2 meson vala
+
+DESCRIPTION="Switchboard Screen Time & Limits Plug"
+HOMEPAGE="https://github.com/elementary/settings-screentime-limits"
+EGIT_REPO_URI="https://github.com/elementary/settings-screentime-limits.git"
+EGIT_BRANCH="main"
+SRC_URI=""
+
+LICENSE="GPL-3"
+SLOT="3"
+KEYWORDS=""
+IUSE="systemd"
+
+RDEPEND="
+	!pantheon-base/switchboard-plug-parental-controls:0
+	dev-libs/glib:2
+	>=dev-libs/granite-7.4.0:7
+	dev-libs/libgee:0.8
+	dev-libs/malcontent
+	pantheon-base/switchboard:3
+	sys-auth/polkit
+	systemd? ( sys-apps/systemd )
+	sys-apps/accountsservice
+	sys-apps/flatpak
+	gui-libs/gtk:4
+	gui-libs/libadwaita:1
+"
+DEPEND="${RDEPEND}
+	$(vala_depend)
+	virtual/pkgconfig
+"
+
+src_prepare() {
+	eapply_user
+	use systemd || sed -i -e '/systemd_dep/d' meson.build data/meson.build
+	vala_setup
+}
+
+src_install() {
+	meson_src_install
+}

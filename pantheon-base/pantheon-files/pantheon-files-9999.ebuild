@@ -1,0 +1,51 @@
+# Copyright 1999-2020 Gentoo Foundation
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+inherit git-r3 gnome2 meson vala systemd
+
+DESCRIPTION="A simple, powerful, sexy file manager for the Pantheon desktop"
+HOMEPAGE="https://github.com/elementary/files"
+EGIT_REPO_URI="https://github.com/elementary/files.git"
+EGIT_BRANCH="main"
+SRC_URI=""
+
+LICENSE="GPL-3"
+SLOT="0"
+KEYWORDS=""
+IUSE="systemd"
+
+RDEPEND="
+	dev-db/sqlite:3
+	dev-libs/glib:2
+	<dev-libs/granite-7:0
+	dev-libs/libgee:0.8
+	x11-libs/gtk+:3[X,wayland]
+	gui-libs/libhandy:1
+	dev-libs/libportal[gtk]
+	x11-libs/pango
+	media-libs/libcanberra
+	net-libs/libcloudproviders[vala]
+	dev-libs/libgit2-glib[vala]
+	systemd? ( sys-apps/systemd )
+"
+DEPEND="${RDEPEND}"
+BDEPEND="
+	$(vala_depend)
+	virtual/pkgconfig
+"
+
+src_prepare() {
+	eapply_user
+	sed -i 's/flatpak-builder/true/' filechooser-portal/meson.build
+	vala_setup
+}
+
+src_configure() {
+	local emesonargs=(
+		-Dwith-zeitgeist=disabled
+		-Dsystemduserunitdir=$(usex systemd $(systemd_get_userunitdir) no)
+	)
+	meson_src_configure
+}

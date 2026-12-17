@@ -14,7 +14,7 @@ S="${WORKDIR}/session-settings-${PV}"
 LICENSE="metapackage"
 SLOT="0"
 KEYWORDS="amd64"
-IUSE="accessibility gnome-keyring ssh-agent systemd wayland X"
+IUSE="accessibility gnome-keyring ssh-agent systemd"
 REQUIRED_USE="ssh-agent? ( gnome-keyring )"
 
 RDEPEND="
@@ -40,7 +40,6 @@ PDEPEND="
 "
 
 src_prepare() {
-	eapply "${FILESDIR}/${PN}-9.0.0-wayland.patch"
 	eapply_user
 
 	use accessibility || sed -i -e "/'orca',/d" -e "/orca/d" \
@@ -56,8 +55,6 @@ src_prepare() {
 src_configure() {
 	local emesonargs=(
 		-Dsystemd=$(usex systemd true false)
-		-Dx11=$(usex X true false)
-		-Dwayland=$(usex wayland true false)
 	)
 
 	meson_src_configure
