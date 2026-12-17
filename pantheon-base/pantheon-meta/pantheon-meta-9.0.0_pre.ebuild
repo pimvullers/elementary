@@ -64,11 +64,11 @@ RDEPEND="
 		x11-misc/pantheon-notification-daemon
 	)
 	pantheon-base/applications-menu
-	pantheon-base/pantheon-files
-	pantheon-base/pantheon-greeter
-	pantheon-base/pantheon-shell[accessibility?]
-	pantheon-base/pantheon-settings
-	pantheon-base/pantheon-settings-daemon
+	pantheon-base/files
+	pantheon-base/greeter
+	pantheon-base/session-settings[accessibility?]
+	pantheon-base/default-settings
+	pantheon-base/settings-daemon
 	pantheon-base/settings:3
 	pantheon-base/settings-system:3
 	pantheon-base/settings-applications:3

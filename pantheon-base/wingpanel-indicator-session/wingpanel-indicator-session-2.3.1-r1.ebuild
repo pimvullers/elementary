@@ -16,7 +16,7 @@ KEYWORDS="amd64"
 RDEPEND="
 	dev-libs/glib:2
 	<dev-libs/granite-7:0
-	pantheon-base/wingpanel
+	<pantheon-base/wingpanel-9
 	sys-apps/accountsservice:=
 	x11-libs/gtk+:3
 "

@@ -25,8 +25,8 @@ RDEPEND="
 	gnome-keyring? ( gnome-base/gnome-keyring[ssh-agent?] )
 	pantheon-base/applications-menu
 	pantheon-base/bluetooth-daemon
-	pantheon-base/pantheon-dock
-	pantheon-base/pantheon-settings-daemon
+	pantheon-base/dock
+	pantheon-base/settings-daemon
 	pantheon-base/settings-screentime-limits
 	pantheon-base/wingpanel
 	pantheon-extra/pantheon-agent-polkit
@@ -36,7 +36,7 @@ RDEPEND="
 BDEPEND="dev-util/desktop-file-utils"
 
 PDEPEND="
-	pantheon-base/pantheon-settings
+	pantheon-base/default-settings
 "
 
 src_prepare() {

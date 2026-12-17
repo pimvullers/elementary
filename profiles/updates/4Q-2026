@@ -27,3 +27,9 @@ move pantheon-base/switchboard-plug-sharing pantheon-base/settings-sharing
 move pantheon-base/switchboard-plug-sound pantheon-base/settings-sound
 move pantheon-base/switchboard-plug-useraccounts pantheon-base/settings-useraccounts
 move pantheon-base/switchboard-plug-wacom pantheon-base/settings-wacom
+move pantheon-base/pantheon-dock pantheon-base/dock
+move pantheon-base/pantheon-files pantheon-base/files
+move pantheon-base/pantheon-greeter pantheon-base/greeter
+move pantheon-base/pantheon-shell pantheon-base/session-settings
+move pantheon-base/pantheon-settings pantheon-base/default-settings
+move pantheon-base/pantheon-settings-daemon pantheon-base/settings-daemon

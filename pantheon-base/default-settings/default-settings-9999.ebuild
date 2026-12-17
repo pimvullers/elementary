@@ -3,17 +3,17 @@
 
 EAPI=8
 
-inherit gnome2 meson
+inherit git-r3 gnome2 meson
 
 DESCRIPTION="Default settings for the Pantheon Desktop Environment"
 HOMEPAGE="https://github.com/elementary/default-settings"
-SRC_URI="https://github.com/elementary/default-settings/archive/${PV}.tar.gz -> ${P}.tar.gz"
-
-S="${WORKDIR}/default-settings-${PV}"
+EGIT_REPO_URI="https://github.com/elementary/default-settings.git"
+EGIT_BRANCH="main"
+SRC_URI=""
 
 LICENSE="GPL-2+"
 SLOT="0"
-KEYWORDS="amd64"
+KEYWORDS=""
 
 RDEPEND="
 	x11-themes/elementary-icons-theme
@@ -22,7 +22,7 @@ RDEPEND="
 	x11-themes/elementary-wallpapers
 	media-fonts/open-sans
 	media-fonts/roboto
-	pantheon-base/pantheon-settings-daemon
+	pantheon-base/settings-daemon
 	sys-apps/dbus
 	sys-auth/polkit
 	sys-apps/accountsservice
