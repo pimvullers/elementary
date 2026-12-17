@@ -27,7 +27,7 @@ RDEPEND="
 	pantheon-base/bluetooth-daemon
 	pantheon-base/pantheon-dock
 	pantheon-base/pantheon-settings-daemon
-	pantheon-base/switchboard-plug-parental-controls
+	pantheon-base/settings-screentime-limits
 	pantheon-base/wingpanel
 	pantheon-extra/pantheon-agent-polkit
 	x11-misc/xdg-user-dirs-gtk

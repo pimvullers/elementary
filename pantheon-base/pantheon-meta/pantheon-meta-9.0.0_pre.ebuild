@@ -16,16 +16,16 @@ RDEPEND="
 		pantheon-base/wingpanel-indicator-a11y
 	)
 	bluetooth? (
-		pantheon-base/switchboard-plug-bluetooth:3
+		pantheon-base/settings-bluetooth:3
 		pantheon-base/panel-bluetooth
 		pantheon-base/bluetooth-daemon
 	)
 	cups? (
-		pantheon-base/switchboard-plug-printers:3
+		pantheon-base/settings-printers:3
 		pantheon-extra/contract-print
 	)
 	input_devices_wacom? (
-		pantheon-base/switchboard-plug-wacom:3
+		pantheon-base/settings-wacom:3
 	)
 	media-fonts/inter
 	!minimal? (
@@ -48,7 +48,7 @@ RDEPEND="
 		sys-apps/xdg-desktop-portal-pantheon
 	)
 	networkmanager? (
-		pantheon-base/switchboard-plug-network:3
+		pantheon-base/settings-network:3
 		pantheon-base/panel-network
 		!minimal? (
 			pantheon-extra/pantheon-capnet-assist
@@ -56,10 +56,10 @@ RDEPEND="
 	)
 	upnp? (
 		net-misc/rygel
-		pantheon-base/switchboard-plug-sharing:3
+		pantheon-base/settings-sharing:3
 	)
 	libnotify? (
-		pantheon-base/switchboard-plug-notifications:3
+		pantheon-base/settings-notifications:3
 		pantheon-base/panel-notifications
 		x11-misc/pantheon-notification-daemon
 	)
@@ -69,30 +69,30 @@ RDEPEND="
 	pantheon-base/pantheon-shell[accessibility?]
 	pantheon-base/pantheon-settings
 	pantheon-base/pantheon-settings-daemon
-	pantheon-base/switchboard:3
-	pantheon-base/switchboard-plug-about:3
-	pantheon-base/switchboard-plug-applications:3
-	pantheon-base/switchboard-plug-datetime:3
-	pantheon-base/switchboard-plug-display:3
-	pantheon-base/switchboard-plug-keyboard:3
-	pantheon-base/switchboard-plug-locale:3
-	pantheon-base/switchboard-plug-mouse-touchpad:3
-	pantheon-base/switchboard-plug-onlineaccounts:3
-	pantheon-base/switchboard-plug-pantheon-shell:3
-	pantheon-base/switchboard-plug-parental-controls:3
-	pantheon-base/switchboard-plug-security-privacy:3
-	pantheon-base/switchboard-plug-useraccounts:3
+	pantheon-base/settings:3
+	pantheon-base/settings-system:3
+	pantheon-base/settings-applications:3
+	pantheon-base/settings-datetime:3
+	pantheon-base/settings-display:3
+	pantheon-base/settings-keyboard:3
+	pantheon-base/settings-locale:3
+	pantheon-base/settings-mouse-touchpad:3
+	pantheon-base/settings-onlineaccounts:3
+	pantheon-base/settings-desktop:3
+	pantheon-base/settings-screentime-limits:3
+	pantheon-base/settings-security-privacy:3
+	pantheon-base/settings-useraccounts:3
 	pantheon-base/wingpanel
 	pantheon-base/panel-datetime
 	pantheon-base/panel-keyboard
 	pantheon-base/panel-nightlight
 	pantheon-base/quick-settings
 	pulseaudio? (
-		pantheon-base/switchboard-plug-sound:3
+		pantheon-base/settings-sound:3
 		pantheon-base/panel-sound
 	)
 	upower? (
-		pantheon-base/switchboard-plug-power:3
+		pantheon-base/settings-power:3
 		pantheon-base/panel-power
 	)
 	x11-misc/lightdm

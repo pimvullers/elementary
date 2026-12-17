@@ -22,7 +22,7 @@ RDEPEND="
 	dev-libs/libgee:0.8
 	gui-libs/gtk:4
 	gui-libs/libadwaita:1
-	pantheon-base/switchboard:3
+	pantheon-base/settings:3
 	>=pantheon-base/wingpanel-9999
 "
 DEPEND="${RDEPEND}"
