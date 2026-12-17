@@ -7,6 +7,6 @@
 		<email>elementary@vullersmail.nl</email>
 	</maintainer>
 	<upstream>
-		<remote-id type="github">elementary/wingpanel-indicator-network</remote-id>
+		<remote-id type="github">elementary/panel-notifications</remote-id>
 	</upstream>
 </pkgmetadata>

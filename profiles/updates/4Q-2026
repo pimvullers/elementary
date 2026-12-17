@@ -1,0 +1,8 @@
+move pantheon-base/wingpanel-indicator-bluetooth pantheon-base/panel-bluetooth
+move pantheon-base/wingpanel-indicator-datetime pantheon-base/panel-datetime
+move pantheon-base/wingpanel-indicator-keyboard pantheon-base/panel-keyboard
+move pantheon-base/wingpanel-indicator-network pantheon-base/panel-network
+move pantheon-base/wingpanel-indicator-nightlight pantheon-base/panel-nightlight
+move pantheon-base/wingpanel-indicator-notifications pantheon-base/panel-notifications
+move pantheon-base/wingpanel-indicator-power pantheon-base/panel-power
+move pantheon-base/wingpanel-indicator-sound pantheon-base/panel-sound

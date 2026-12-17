@@ -8,12 +8,11 @@ inherit gnome2 meson vala
 DESCRIPTION="Sound indicator for Wingpanel"
 HOMEPAGE="https://github.com/elementary/panel-sound"
 SRC_URI="https://github.com/elementary/panel-sound/archive/${PV}.tar.gz -> ${P}.tar.gz"
+S="${WORKDIR}/panel-sound-${PV}"
 
 LICENSE="GPL-3"
 SLOT="0"
 KEYWORDS="amd64"
-
-S="${WORKDIR}/panel-sound-${PV}"
 
 RDEPEND="
 	dev-libs/glib:2

@@ -9,7 +9,7 @@ HOMEPAGE="https://elementary.io/"
 LICENSE="metapackage"
 SLOT="0"
 KEYWORDS="amd64"
-IUSE="accessibility bluetooth cups libnotify +minimal networkmanager pulseaudio upnp upower wayland input_devices_wacom"
+IUSE="accessibility bluetooth cups libnotify +minimal networkmanager pulseaudio upnp upower input_devices_wacom"
 
 RDEPEND="
 	accessibility? (
@@ -17,7 +17,7 @@ RDEPEND="
 	)
 	bluetooth? (
 		pantheon-base/switchboard-plug-bluetooth:3
-		pantheon-base/wingpanel-indicator-bluetooth
+		pantheon-base/panel-bluetooth
 		pantheon-base/bluetooth-daemon
 	)
 	cups? (
@@ -49,7 +49,7 @@ RDEPEND="
 	)
 	networkmanager? (
 		pantheon-base/switchboard-plug-network:3
-		pantheon-base/wingpanel-indicator-network
+		pantheon-base/panel-network
 		!minimal? (
 			pantheon-extra/pantheon-capnet-assist
 		)
@@ -60,13 +60,13 @@ RDEPEND="
 	)
 	libnotify? (
 		pantheon-base/switchboard-plug-notifications:3
-		pantheon-base/wingpanel-indicator-notifications
+		pantheon-base/panel-notifications
 		x11-misc/pantheon-notification-daemon
 	)
 	pantheon-base/applications-menu
 	pantheon-base/pantheon-files
 	pantheon-base/pantheon-greeter
-	pantheon-base/pantheon-shell[accessibility?,wayland?]
+	pantheon-base/pantheon-shell[accessibility?]
 	pantheon-base/pantheon-settings
 	pantheon-base/pantheon-settings-daemon
 	pantheon-base/switchboard:3
@@ -83,17 +83,17 @@ RDEPEND="
 	pantheon-base/switchboard-plug-security-privacy:3
 	pantheon-base/switchboard-plug-useraccounts:3
 	pantheon-base/wingpanel
-	pantheon-base/wingpanel-indicator-datetime
-	pantheon-base/wingpanel-indicator-keyboard
-	pantheon-base/wingpanel-indicator-nightlight
+	pantheon-base/panel-datetime
+	pantheon-base/panel-keyboard
+	pantheon-base/panel-nightlight
 	pantheon-base/quick-settings
 	pulseaudio? (
 		pantheon-base/switchboard-plug-sound:3
-		pantheon-base/wingpanel-indicator-sound
+		pantheon-base/panel-sound
 	)
 	upower? (
 		pantheon-base/switchboard-plug-power:3
-		pantheon-base/wingpanel-indicator-power
+		pantheon-base/panel-power
 	)
 	x11-misc/lightdm
 	x11-terms/pantheon-terminal
