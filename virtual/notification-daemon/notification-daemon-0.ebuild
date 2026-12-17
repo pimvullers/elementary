@@ -12,7 +12,7 @@ RDEPEND="
 	gnome? ( || ( x11-misc/notification-daemon
 		gnome-base/gnome-shell ) )
 	kde? ( kde-plasma/plasma-workspace )
-	pantheon? ( x11-misc/pantheon-notification-daemon )
+	pantheon? ( pantheon-base/notifications )
 	!gnome? ( !kde? ( !pantheon? ( || (
 		x11-misc/notification-daemon
 		gnome-extra/cinnamon

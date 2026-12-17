@@ -44,3 +44,8 @@ move pantheon-extra/pantheon-photos pantheon-extra/photos
 move pantheon-extra/pantheon-screenshot pantheon-extra/screenshot
 move pantheon-extra/pantheon-tasks pantheon-extra/tasks
 move pantheon-extra/pantheon-videos pantheon-extra/videos
+move dev-libs/livechart dev-libs/live-chart
+move app-editors/pantheon-code app-editors/code
+move pantheon-extra/pantheon-capnet-assist pantheon-extra/capnet-assist
+move x11-misc/pantheon-notification-daemon pantheon-base/notifications
+move sys-apps/xdg-desktop-portal-pantheon pantheon-base/portals

@@ -29,7 +29,7 @@ RDEPEND="
 	)
 	media-fonts/inter
 	!minimal? (
-		app-editors/pantheon-code
+		app-editors/code
 		pantheon-extra/bookworm
 		pantheon-extra/calculator
 		pantheon-extra/calendar
@@ -45,13 +45,13 @@ RDEPEND="
 		pantheon-extra/shortcut-overlay
 		pantheon-extra/pantheon-agent-geoclue2
 		pantheon-extra/pantheon-agent-polkit
-		sys-apps/xdg-desktop-portal-pantheon
+		pantheon-base/portals
 	)
 	networkmanager? (
 		pantheon-base/settings-network:3
 		pantheon-base/panel-network
 		!minimal? (
-			pantheon-extra/pantheon-capnet-assist
+			pantheon-extra/capnet-assist
 		)
 	)
 	upnp? (
@@ -61,7 +61,7 @@ RDEPEND="
 	libnotify? (
 		pantheon-base/settings-notifications:3
 		pantheon-base/panel-notifications
-		x11-misc/pantheon-notification-daemon
+		pantheon-base/notifications
 	)
 	pantheon-base/applications-menu
 	pantheon-base/files

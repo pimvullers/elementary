@@ -13,7 +13,7 @@ S=${WORKDIR}/monitor-${PV}
 
 LICENSE="GPL-3"
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS="amd64"
 
 # Optional features from meson_options.txt
 IUSE="video_cards_nvidia wingpanel-indicator"
@@ -32,7 +32,7 @@ DEPEND="
     dev-libs/json-glib
     sys-fs/udisks:2
     gui-libs/gtk:4
-    dev-libs/livechart
+    dev-libs/live-chart
     video_cards_nvidia? ( x11-drivers/nvidia-drivers )
     wingpanel-indicator? ( pantheon-base/wingpanel x11-libs/gtk+:3 )
 "
@@ -47,7 +47,7 @@ RDEPEND="
     sys-fs/udisks:2
     sys-apps/flatpak
     gui-libs/gtk:4
-    dev-libs/livechart
+    dev-libs/live-chart
     video_cards_nvidia? ( x11-drivers/nvidia-drivers )
     wingpanel-indicator? ( pantheon-base/wingpanel x11-libs/gtk+:3 )
 "
