@@ -12,7 +12,6 @@ SRC_URI="https://github.com/elementary/pantheon-agent-polkit/archive/${PV}.tar.g
 LICENSE="LGPL-2.1"
 SLOT="0"
 KEYWORDS="amd64"
-IUSE="wayland"
 
 RDEPEND="
 	gui-libs/libadwaita:1
@@ -20,7 +19,7 @@ RDEPEND="
 	dev-libs/granite:7
 	sys-auth/polkit[introspection]
 	gui-libs/gtk:4
-	wayland? ( >=pantheon-base/pantheon-wayland-1.1.0 )
+	>=pantheon-base/pantheon-wayland-1.1.0
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
@@ -30,7 +29,6 @@ BDEPEND="
 "
 
 src_prepare() {
-	use wayland || eapply "${FILESDIR}/drop-wayland.patch"
 	eapply_user
 	vala_setup
 }
