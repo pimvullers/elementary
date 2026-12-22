@@ -22,7 +22,7 @@ RDEPEND="
 	dev-libs/wayland
 	gui-libs/gtk:4[wayland]
 	gui-libs/libadwaita:1
-	>=pantheon-base/wingpanel-9999
+	>=pantheon-base/wingpanel-9
 	sys-apps/accountsservice[vala]
 "
 DEPEND="${RDEPEND}"

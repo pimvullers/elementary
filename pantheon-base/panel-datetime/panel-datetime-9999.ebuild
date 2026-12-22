@@ -22,7 +22,7 @@ RDEPEND="
 	gnome-extra/evolution-data-server[vala]
 	gui-libs/gtk:4
 	gui-libs/libadwaita:1
-	>=pantheon-base/wingpanel-9999
+	>=pantheon-base/wingpanel-9
 "
 DEPEND="${RDEPEND}"
 BDEPEND="

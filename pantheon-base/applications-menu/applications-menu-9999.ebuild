@@ -23,7 +23,7 @@ RDEPEND="
 	gui-libs/gtk:4
 	gui-libs/libadwaita:1
 	pantheon-base/settings:3
-	>=pantheon-base/wingpanel-9999
+	>=pantheon-base/wingpanel-9
 "
 DEPEND="${RDEPEND}"
 BDEPEND="

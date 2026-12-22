@@ -22,7 +22,7 @@ RDEPEND="
 	net-libs/libnma
 	>=net-misc/networkmanager-1.24
 	sys-auth/polkit
-	>=pantheon-base/wingpanel-9999
+	>=pantheon-base/wingpanel-9
 "
 DEPEND="${RDEPEND}"
 BDEPEND="

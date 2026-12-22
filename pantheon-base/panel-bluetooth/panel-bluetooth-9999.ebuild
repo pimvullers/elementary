@@ -19,7 +19,7 @@ RDEPEND="
 	dev-libs/glib:2
 	>=dev-libs/granite-7.0.0:7
 	>=gui-libs/gtk-4.22:4
-	>=pantheon-base/wingpanel-9999
+	>=pantheon-base/wingpanel-9
 "
 DEPEND="${RDEPEND}"
 BDEPEND="

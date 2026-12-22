@@ -21,7 +21,7 @@ RDEPEND="
 	gnome-base/libgtop:2
 	gui-libs/gtk:4
 	virtual/libudev
-	>=pantheon-base/wingpanel-9999
+	>=pantheon-base/wingpanel-9
 "
 DEPEND="${RDEPEND}"
 BDEPEND="

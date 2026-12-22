@@ -21,7 +21,7 @@ RDEPEND="
 	>=dev-libs/granite-7.6.0:7
 	dev-libs/libxml2
 	>=gui-libs/gtk-4.20:4
-	>=pantheon-base/wingpanel-9999
+	>=pantheon-base/wingpanel-9
 	x11-misc/xkeyboard-config
 "
 DEPEND="${RDEPEND}"

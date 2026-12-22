@@ -22,7 +22,7 @@ RDEPEND="
 	media-libs/libcanberra
 	media-libs/libpulse[glib]
 	x11-libs/libnotify
-	>=pantheon-base/wingpanel-9999
+	>=pantheon-base/wingpanel-9
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
