@@ -1,0 +1,21 @@
+# Convenience keyword set; inactive until linked into /etc/portage/package.accept_keywords.
+=app-editors/code-9999 **
+=dev-libs/live-chart-9999 **
+=pantheon-extra/bookworm-9999 **
+=pantheon-extra/calculator-9999 **
+=pantheon-extra/calendar-9999 **
+=pantheon-extra/camera-9999 **
+=pantheon-extra/capnet-assist-9999 **
+=pantheon-extra/contractor-9999 **
+=pantheon-extra/mail-9999 **
+=pantheon-extra/maps-9999 **
+=pantheon-extra/monitor-9999 **
+=pantheon-extra/music-9999 **
+=pantheon-extra/pantheon-agent-geoclue2-9999 **
+=pantheon-extra/pantheon-tweaks-9999 **
+=pantheon-extra/photos-9999 **
+=pantheon-extra/print-9999 **
+=pantheon-extra/screenshot-9999 **
+=pantheon-extra/shortcut-overlay-9999 **
+=pantheon-extra/tasks-9999 **
+=pantheon-extra/videos-9999 **

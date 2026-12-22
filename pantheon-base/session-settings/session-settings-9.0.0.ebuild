@@ -29,7 +29,7 @@ RDEPEND="
 	pantheon-base/settings-daemon
 	pantheon-base/settings-screentime-limits
 	pantheon-base/wingpanel
-	pantheon-extra/pantheon-agent-polkit
+	pantheon-base/pantheon-agent-polkit
 	x11-misc/xdg-user-dirs-gtk
 	x11-wm/gala
 "

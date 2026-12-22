@@ -44,7 +44,7 @@ RDEPEND="
 		pantheon-extra/videos
 		pantheon-extra/shortcut-overlay
 		pantheon-extra/pantheon-agent-geoclue2
-		pantheon-extra/pantheon-agent-polkit
+		pantheon-base/pantheon-agent-polkit
 		pantheon-base/portals
 	)
 	networkmanager? (
