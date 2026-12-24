@@ -33,8 +33,6 @@ BDEPEND="
 
 src_prepare() {
 	default
-	# Keep PR #760's SONAME change, but restore pkg-config's API version for Vala API checks.
-	eapply "${FILESDIR}/wingpanel-9-pkgconfig-version.patch"
 	vala_setup
 }
 
