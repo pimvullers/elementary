@@ -9,12 +9,9 @@ HOMEPAGE="https://elementary.io/"
 LICENSE="metapackage"
 SLOT="0"
 KEYWORDS="amd64"
-IUSE="accessibility bluetooth cups libnotify +minimal networkmanager pulseaudio upnp upower input_devices_wacom quick-settings user-session"
+IUSE="accessibility bluetooth cups +icons libnotify +minimal networkmanager pulseaudio refind +themes upnp upower input_devices_wacom"
 
 RDEPEND="
-	accessibility? (
-		pantheon-base/wingpanel-indicator-a11y
-	)
 	bluetooth? (
 		pantheon-base/settings-bluetooth:3
 		pantheon-base/panel-bluetooth
@@ -54,6 +51,13 @@ RDEPEND="
 			pantheon-extra/capnet-assist
 		)
 	)
+	themes? (
+		icons? ( x11-themes/elementary-icons-theme )
+		refind? ( x11-themes/elementary-refind-theme )
+		x11-themes/elementary-sound-theme
+		x11-themes/elementary-theme
+		x11-themes/elementary-wallpapers
+	)
 	upnp? (
 		net-misc/rygel
 		pantheon-base/settings-sharing:3
@@ -86,15 +90,7 @@ RDEPEND="
 	pantheon-base/panel-datetime
 	pantheon-base/panel-keyboard
 	pantheon-base/panel-nightlight
-	quick-settings? (
-		pantheon-base/quick-settings
-		user-session? (
-			pantheon-base/wingpanel-indicator-session
-		)
-	)
-	!quick-settings? (
-		pantheon-base/wingpanel-indicator-session
-	)
+  pantheon-base/quick-settings
 	pulseaudio? (
 		pantheon-base/settings-sound:3
 		pantheon-base/panel-sound

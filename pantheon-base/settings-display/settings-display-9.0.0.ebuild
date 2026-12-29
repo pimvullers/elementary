@@ -18,9 +18,11 @@ KEYWORDS="amd64"
 RDEPEND="
 	!pantheon-base/settings-display:0
 	dev-libs/glib:2
-	dev-libs/granite:7
+	>=dev-libs/granite-7.7.0:7
 	pantheon-base/settings:3
-	gui-libs/gtk:4
+	pantheon-base/pantheon-wayland
+	>=gui-libs/gtk-4.22:4
+	gui-libs/libadwaita:1
 "
 DEPEND="${RDEPEND}
 	$(vala_depend)

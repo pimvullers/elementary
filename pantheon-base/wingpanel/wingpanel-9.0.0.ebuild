@@ -1,4 +1,4 @@
-# Copyright 1999-2020 Gentoo Foundation
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -15,24 +15,22 @@ KEYWORDS="amd64"
 IUSE="examples"
 
 RDEPEND="
-	dev-libs/glib:2
+	>=dev-libs/glib-2.32:2
+	>=dev-libs/granite-7.6.0:7
 	dev-libs/libgee:0.8
-	<dev-libs/granite-7:0
 	dev-libs/wayland
-	x11-libs/gtk+:3
-	x11-libs/libX11
+	>=gui-libs/gtk-4.22:4[wayland]
 	x11-wm/gala
 "
-DEPEND="${RDEPEND}
+DEPEND="${RDEPEND}"
+BDEPEND="
 	$(vala_depend)
 	dev-util/wayland-scanner
 	virtual/pkgconfig
 "
 
 src_prepare() {
-	eapply "${FILESDIR}/658.patch"
-	eapply "${FILESDIR}/679.patch"
-	eapply_user
+	default
 	vala_setup
 }
 

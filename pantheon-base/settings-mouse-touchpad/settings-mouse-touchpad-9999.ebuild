@@ -16,10 +16,10 @@ KEYWORDS=""
 
 RDEPEND="
 	dev-libs/glib:2
-	dev-libs/granite:7
+	>=dev-libs/granite-7.7.0:7
 	dev-libs/libxml2:2
 	pantheon-base/settings:3
-	gui-libs/gtk:4
+	>=gui-libs/gtk-4.22:4
 "
 DEPEND="${RDEPEND}
 	$(vala_depend)
