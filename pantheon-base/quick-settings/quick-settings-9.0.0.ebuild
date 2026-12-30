@@ -1,4 +1,4 @@
-# Copyright 1999-2020 Gentoo Foundation
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -15,19 +15,24 @@ KEYWORDS="amd64"
 
 RDEPEND="
 	dev-libs/glib:2
-	<dev-libs/granite-7:0
-	gui-libs/libhandy:1
-	pantheon-base/wingpanel
+	>=dev-libs/granite-7.7.0:7
+	dev-libs/libportal
+	dev-libs/wayland
+	gui-libs/gtk:4[wayland]
+	gui-libs/libadwaita:1
+	>=pantheon-base/wingpanel-9
 	sys-apps/accountsservice[vala]
-	x11-libs/gtk+:3
 "
-DEPEND="${RDEPEND}
+DEPEND="${RDEPEND}"
+BDEPEND="
 	$(vala_depend)
+	dev-util/wayland-scanner
+	sys-devel/gettext
 	virtual/pkgconfig
 "
 
 src_prepare() {
 	eapply_user
-	eapply "${FILESDIR}/${PN}-1.3.0_drop_packagekit.patch"
+	eapply "${FILESDIR}/quick-settings-9999_no-packagekit.patch"
 	vala_setup
 }

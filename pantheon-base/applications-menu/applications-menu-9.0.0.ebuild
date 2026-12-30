@@ -1,4 +1,4 @@
-# Copyright 1999-2019 Gentoo Foundation
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -15,14 +15,13 @@ KEYWORDS="amd64"
 
 RDEPEND="
 	dev-libs/glib:2
-	<dev-libs/granite-7:0
+	dev-libs/granite:7
 	dev-libs/json-glib
 	dev-libs/libgee:0.8
-	net-libs/libsoup:2.4
+	gui-libs/gtk:4
+	gui-libs/libadwaita:1
 	pantheon-base/settings:3
-	pantheon-base/wingpanel
-	gui-libs/libhandy:1
-	x11-libs/gtk+:3
+	>=pantheon-base/wingpanel-9
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
