@@ -10,9 +10,11 @@ from update_checker.common import (
     Package,
     ReleaseCheck,
     Upstream,
+    discover_commit_sources,
     discover_packages,
     markdown_report,
 )
+from update_checker.commits import check_commit_sources
 from update_checker.providers.github import fetch as fetch_github
 from update_checker.providers.gitlab import fetch as fetch_gitlab
 
@@ -30,7 +32,7 @@ def main(
     allow_provider_selection: bool = True,
 ) -> int:
     parser = argparse.ArgumentParser(
-        description="Compare ebuild versions with stable upstream releases."
+        description="Check ebuild releases and Git source commits."
     )
     parser.add_argument(
         "--root",
@@ -45,6 +47,14 @@ def main(
         "--output",
         type=Path,
         help="write the Markdown report to this file instead of stdout",
+    )
+    parser.add_argument(
+        "--state-file",
+        type=Path,
+        help=(
+            "live commit state JSON file "
+            "(default: ROOT/scripts/update_checker/live_state.json)"
+        ),
     )
     parser.add_argument(
         "--timeout",
@@ -74,6 +84,12 @@ def main(
     packages_by_upstream, without_upstream, mapping_issues = (
         discover_packages(root)
     )
+    commit_sources, commit_source_issues = discover_commit_sources(root)
+    commit_sources = [
+        source
+        for source in commit_sources
+        if source.upstream.provider in selected_providers
+    ]
     packages_by_upstream = {
         upstream: packages
         for upstream, packages in packages_by_upstream.items()
@@ -99,6 +115,22 @@ def main(
         without_upstream,
         mapping_issues,
     )
+    state_path = args.state_file or (
+        root / "scripts" / "update_checker" / "live_state.json"
+    )
+    commit_report, commit_errors = check_commit_sources(
+        commit_sources, state_path, args.timeout
+    )
+    if commit_report:
+        report += "\n" + commit_report
+    if commit_source_issues:
+        report += (
+            "\n## Source discovery needs review\n\n"
+            + "\n".join(f"- {issue}" for issue in commit_source_issues)
+            + "\n"
+        )
+        has_errors = True
+    has_errors = has_errors or commit_errors
     if args.output is None:
         sys.stdout.write(report)
     else:

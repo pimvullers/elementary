@@ -1,15 +1,152 @@
 from __future__ import annotations
 
+import re
 from html.parser import HTMLParser
 from urllib.error import HTTPError, URLError
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 from urllib.request import Request, urlopen
+from xml.etree import ElementTree
 
 from update_checker.common import Release, ReleaseCheck, Upstream, version_sort_key
+from update_checker.meson import dependency_changes
 from update_checker.providers.http import fetch_json
 
 
 USER_AGENT = "elementary-overlay-release-check/1.0"
+
+
+def fetch_default_branch_head(
+    upstream: Upstream, timeout: float
+) -> tuple[str | None, str | None]:
+    feed_url = f"https://github.com/{upstream.project}/commits/HEAD.atom"
+    request = Request(
+        feed_url,
+        headers={"Accept": "application/atom+xml", "User-Agent": USER_AGENT},
+    )
+    try:
+        with urlopen(request, timeout=timeout) as response:
+            feed = ElementTree.fromstring(response.read(1_000_000))
+    except HTTPError as error:
+        return None, f"HTTP {error.code}: {error.reason}"
+    except (TimeoutError, URLError) as error:
+        return None, f"network error: {error}"
+    except ElementTree.ParseError as error:
+        return None, f"invalid GitHub commit feed: {error}"
+
+    entry_id = feed.findtext(
+        ".//{http://www.w3.org/2005/Atom}entry/"
+        "{http://www.w3.org/2005/Atom}id"
+    )
+    match = re.search(r"(?:/|::)Commit/([0-9a-fA-F]{40})$", entry_id or "")
+    if match is None:
+        return None, "GitHub commit feed is missing a valid commit SHA"
+    return match.group(1).lower(), None
+
+
+def fetch_meson_dependency_changes(
+    upstream: Upstream,
+    base: str,
+    head: str,
+    timeout: float,
+) -> tuple[str | None, tuple[str, ...] | None, str | None]:
+    forward_diff, error = _fetch_comparison_diff(
+        upstream, base, head, timeout
+    )
+    if error is not None:
+        return None, None, error
+    reverse_diff, error = _fetch_comparison_diff(
+        upstream, head, base, timeout
+    )
+    if error is not None:
+        return None, None, error
+
+    forward_paths = _diff_paths(forward_diff)
+    reverse_paths = _diff_paths(reverse_diff)
+    if forward_paths and reverse_paths:
+        relation = "diverged"
+    elif forward_paths:
+        relation = "ahead"
+    else:
+        relation = "not_ahead"
+    if not forward_paths:
+        return relation, (), None
+
+    changed_meson_files = [
+        (old_path, new_path)
+        for old_path, new_path in forward_paths
+        if old_path.endswith("meson.build") or new_path.endswith("meson.build")
+    ]
+
+    changes: list[str] = []
+    for old_path, new_path in changed_meson_files:
+        before, error = _fetch_meson_file(
+            upstream, base, old_path, timeout
+        )
+        if error is not None:
+            return None, None, error
+        after, error = _fetch_meson_file(
+            upstream, head, new_path, timeout
+        )
+        if error is not None:
+            return None, None, error
+        for change in dependency_changes(before, after):
+            changes.append(f"{new_path}: {change}")
+    return relation, tuple(changes), None
+
+
+def _fetch_comparison_diff(
+    upstream: Upstream, base: str, head: str, timeout: float
+) -> tuple[str, str | None]:
+    url = (
+        f"https://github.com/{upstream.project}/compare/"
+        f"{quote(base, safe='')}...{quote(head, safe='')}.diff"
+    )
+    request = Request(
+        url,
+        headers={"Accept": "text/plain", "User-Agent": USER_AGENT},
+    )
+    try:
+        with urlopen(request, timeout=timeout) as response:
+            content = response.read(20_000_001)
+    except HTTPError as error:
+        return "", f"HTTP {error.code}: {error.reason}"
+    except (TimeoutError, URLError) as error:
+        return "", f"network error: {error}"
+    if len(content) > 20_000_000:
+        return "", "GitHub comparison diff exceeded the 20 MB limit"
+    return content.decode("utf-8", errors="replace"), None
+
+
+def _diff_paths(diff: str) -> list[tuple[str, str]]:
+    paths: list[tuple[str, str]] = []
+    for line in diff.splitlines():
+        match = re.match(r"diff --git a/(.+) b/(.+)$", line)
+        if match is not None:
+            paths.append((match.group(1), match.group(2)))
+    return paths
+
+
+def _fetch_meson_file(
+    upstream: Upstream, commit: str, path: str, timeout: float
+) -> tuple[str, str | None]:
+    encoded_path = quote(path, safe="/")
+    url = (
+        f"https://raw.githubusercontent.com/{upstream.project}/"
+        f"{quote(commit, safe='')}/{encoded_path}"
+    )
+    request = Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urlopen(request, timeout=timeout) as response:
+            return (
+                response.read(2_000_000).decode("utf-8", errors="replace"),
+                None,
+            )
+    except HTTPError as error:
+        if error.code == 404:
+            return "", None
+        return "", f"HTTP {error.code}: {error.reason}"
+    except (TimeoutError, URLError) as error:
+        return "", f"network error: {error}"
 
 
 class ReleaseDateParser(HTMLParser):

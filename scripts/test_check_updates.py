@@ -1,20 +1,27 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 from update_checker.common import (
+    CommitSource,
     Package,
     Release,
     ReleaseCheck,
     Upstream,
     compare_versions,
+    discover_commit_sources,
     discover_packages,
     find_upstream,
     markdown_report,
 )
+from update_checker.commits import check_commit_sources
+from update_checker.meson import dependency_changes
 from update_checker.providers.github import (
     ReleaseDateParser,
+    fetch_default_branch_head,
+    fetch_meson_dependency_changes,
     fetch_latest_release,
     fetch_release_history as fetch_github_history,
 )
@@ -151,7 +158,302 @@ class PackageDiscoveryTests(unittest.TestCase):
         self.assertEqual(mapping_issues, {})
 
 
+class CommitSourceDiscoveryTests(unittest.TestCase):
+    def test_discovers_live_and_fixed_commit_sources(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            live_directory = root / "dev-libs" / "live-demo"
+            live_directory.mkdir(parents=True)
+            (live_directory / "live-demo-9999.ebuild").write_text(
+                'HOMEPAGE="https://github.com/example/live-demo"\n'
+                'EGIT_REPO_URI="https://github.com/example/live-demo.git"\n',
+                encoding="utf-8",
+            )
+            snapshot_directory = root / "x11-themes" / "snapshot-demo"
+            snapshot_directory.mkdir(parents=True)
+            (snapshot_directory / "snapshot-demo-1.0.ebuild").write_text(
+                'HOMEPAGE="https://github.com/example/snapshot-demo"\n'
+                'SRC_URI="https://github.com/example/snapshot-demo/archive/'
+                "0123456789abcdef0123456789abcdef01234567.tar.gz"
+                " https://github.com/example/other/archive/"
+                "1111111111111111111111111111111111111111.tar.gz"
+                ' -> ${P}.tar.gz"\n',
+                encoding="utf-8",
+            )
+
+            sources, issues = discover_commit_sources(root)
+            packages, without_upstream, mapping_issues = discover_packages(
+                root
+            )
+
+        self.assertEqual(issues, [])
+        self.assertEqual(packages, {})
+        self.assertEqual(without_upstream, [])
+        self.assertEqual(mapping_issues, {})
+        self.assertEqual(
+            [
+                (source.name, source.is_live, source.pinned_commit)
+                for source in sources
+            ],
+            [
+                ("live-demo", True, None),
+                (
+                    "snapshot-demo",
+                    False,
+                    "0123456789abcdef0123456789abcdef01234567",
+                ),
+            ],
+        )
+
+
+class MesonDependencyTests(unittest.TestCase):
+    def test_detects_dependency_addition_and_constraint_change(self) -> None:
+        before = (
+            "dependency(\n"
+            "  'gtk4', # optional dependency\n"
+            "  version: '>=4.0'\n"
+            ")\n"
+            "dependency('glib-2.0')\n"
+        )
+        after = (
+            "dependency('gtk4', version: '>=4.2')\n"
+            "dependency('glib-2.0')\n"
+            "dependency('granite-7')\n"
+        )
+
+        changes = dependency_changes(before, after)
+
+        self.assertEqual(
+            changes,
+            (
+                "- dependency('gtk4',version:'>=4.0')",
+                "+ dependency('granite-7')",
+                "+ dependency('gtk4',version:'>=4.2')",
+            ),
+        )
+
+    def test_ignores_formatting_and_comments(self) -> None:
+        self.assertEqual(
+            dependency_changes(
+                "dependency('gtk4', version: '>=4.0')\n",
+                "# explanation\n"
+                "dependency(\n  'gtk4', # comment\n"
+                "  version: '>=4.0'\n"
+                ")\n",
+            ),
+            (),
+        )
+
+
+class CommitStateTests(unittest.TestCase):
+    @patch(
+        "update_checker.commits.fetch_default_branch_head",
+        return_value=("b" * 40, None),
+    )
+    def test_initial_live_check_records_baseline_without_update(
+        self, _fetch_head: MagicMock
+    ) -> None:
+        source = CommitSource(
+            "demo",
+            "9999",
+            Path("demo-9999.ebuild"),
+            Upstream("github", "github.com", "example/demo"),
+        )
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            state_path = Path(temporary_directory) / "state.json"
+            report, has_errors = check_commit_sources(
+                [source], state_path, timeout=1.0
+            )
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+
+        self.assertFalse(has_errors)
+        self.assertIn("Initialized 1 live upstream baseline", report)
+        self.assertNotIn("source moved", report)
+        self.assertEqual(state["live"]["github.com/example/demo"], "b" * 40)
+
+    @patch(
+        "update_checker.commits.fetch_meson_dependency_changes",
+        return_value=(
+            "ahead",
+            ("+ dependency('gtk4', version: '>=4.2')",),
+            None,
+        ),
+    )
+    @patch(
+        "update_checker.commits.fetch_default_branch_head",
+        return_value=("b" * 40, None),
+    )
+    def test_reports_dependency_changes_and_advances_live_state(
+        self, _fetch_head: MagicMock, _compare: MagicMock
+    ) -> None:
+        source = CommitSource(
+            "demo",
+            "9999",
+            Path("demo-9999.ebuild"),
+            Upstream("github", "github.com", "example/demo"),
+        )
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            state_path = Path(temporary_directory) / "state.json"
+            state_path.write_text(
+                json.dumps(
+                    {
+                        "version": 1,
+                        "live": {"github.com/example/demo": "a" * 40},
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            report, has_errors = check_commit_sources(
+                [source], state_path, timeout=1.0
+            )
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+
+        self.assertFalse(has_errors)
+        self.assertIn("+ dependency('gtk4', version: '>=4.2')", report)
+        self.assertEqual(state["live"]["github.com/example/demo"], "b" * 40)
+
+    @patch(
+        "update_checker.commits.fetch_meson_dependency_changes",
+        return_value=(None, None, "comparison unavailable"),
+    )
+    @patch(
+        "update_checker.commits.fetch_default_branch_head",
+        return_value=("b" * 40, None),
+    )
+    def test_failed_comparison_preserves_live_baseline(
+        self, _fetch_head: MagicMock, _compare: MagicMock
+    ) -> None:
+        source = CommitSource(
+            "demo",
+            "9999",
+            Path("demo-9999.ebuild"),
+            Upstream("github", "github.com", "example/demo"),
+        )
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            state_path = Path(temporary_directory) / "state.json"
+            state_path.write_text(
+                json.dumps(
+                    {
+                        "version": 1,
+                        "live": {"github.com/example/demo": "a" * 40},
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            report, has_errors = check_commit_sources(
+                [source], state_path, timeout=1.0
+            )
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+
+        self.assertTrue(has_errors)
+        self.assertIn("comparison unavailable", report)
+        self.assertEqual(state["live"]["github.com/example/demo"], "a" * 40)
+
+    @patch(
+        "update_checker.commits.fetch_meson_dependency_changes",
+        return_value=("not_ahead", (), None),
+    )
+    @patch(
+        "update_checker.commits.fetch_default_branch_head",
+        return_value=("b" * 40, None),
+    )
+    def test_does_not_report_snapshot_newer_than_upstream(
+        self, _fetch_head: MagicMock, _compare: MagicMock
+    ) -> None:
+        source = CommitSource(
+            "demo",
+            "1.0",
+            Path("demo-1.0.ebuild"),
+            Upstream("github", "github.com", "example/demo"),
+            pinned_commit="a" * 40,
+        )
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            report, has_errors = check_commit_sources(
+                [source],
+                Path(temporary_directory) / "state.json",
+                timeout=1.0,
+            )
+
+        self.assertFalse(has_errors)
+        self.assertIn("No live or snapshot source commit updates", report)
+
+
 class ReleaseProviderTests(unittest.TestCase):
+    @patch("update_checker.providers.github.urlopen")
+    def test_github_commit_feed_reads_head_sha(self, urlopen: MagicMock) -> None:
+        response = MagicMock()
+        response.__enter__.return_value = response
+        response.read.return_value = (
+            b'<?xml version="1.0"?>'
+            b'<feed xmlns="http://www.w3.org/2005/Atom"><entry>'
+            b'<id>tag:github.com,2008:Grit::Commit/'
+            b'0123456789abcdef0123456789abcdef01234567</id>'
+            b'</entry></feed>'
+        )
+        urlopen.return_value = response
+        upstream = Upstream("github", "github.com", "example/project")
+
+        commit, error = fetch_default_branch_head(upstream, timeout=1.0)
+
+        self.assertIsNone(error)
+        self.assertEqual(
+            commit, "0123456789abcdef0123456789abcdef01234567"
+        )
+        self.assertIn("/commits/HEAD.atom", urlopen.call_args.args[0].full_url)
+
+    @patch("update_checker.providers.github._fetch_meson_file")
+    @patch("update_checker.providers.github._fetch_comparison_diff")
+    def test_github_commit_compare_reads_changed_meson_dependencies(
+        self, fetch_diff: MagicMock, fetch_file: MagicMock
+    ) -> None:
+        fetch_diff.side_effect = [
+            (
+                "diff --git a/meson.build b/meson.build\n"
+                "+++ b/meson.build\n",
+                None,
+            ),
+            ("", None),
+        ]
+        fetch_file.side_effect = [
+            ("dependency('gtk4', version: '>=4.0')", None),
+            ("dependency('gtk4', version: '>=4.2')", None),
+        ]
+        upstream = Upstream("github", "github.com", "example/project")
+
+        relation, changes, error = fetch_meson_dependency_changes(
+            upstream, "a" * 40, "b" * 40, timeout=1.0
+        )
+
+        self.assertIsNone(error)
+        self.assertEqual(relation, "ahead")
+        self.assertEqual(
+            changes,
+            (
+                "meson.build: - dependency('gtk4',version:'>=4.0')",
+                "meson.build: + dependency('gtk4',version:'>=4.2')",
+            ),
+        )
+
+    @patch("update_checker.providers.github._fetch_comparison_diff")
+    def test_github_commit_compare_identifies_snapshot_not_ahead(
+        self, fetch_diff: MagicMock
+    ) -> None:
+        fetch_diff.side_effect = [
+            ("", None),
+            ("diff --git a/meson.build b/meson.build\n", None),
+        ]
+        upstream = Upstream("github", "github.com", "example/project")
+
+        relation, changes, error = fetch_meson_dependency_changes(
+            upstream, "b" * 40, "a" * 40, timeout=1.0
+        )
+
+        self.assertIsNone(error)
+        self.assertEqual(relation, "not_ahead")
+        self.assertEqual(changes, ())
+
     @patch("update_checker.providers.github.urlopen")
     def test_github_latest_release_page(self, urlopen: MagicMock) -> None:
         response = MagicMock()

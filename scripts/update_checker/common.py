@@ -14,6 +14,9 @@ REMOTE_ID_RE = re.compile(
     re.IGNORECASE,
 )
 GENTOO_REVISION_RE = re.compile(r"-r(\d+)$")
+SNAPSHOT_COMMIT_RE = re.compile(
+    r"/(?:archive/|-/archive/)([0-9a-fA-F]{40})(?:[./]|$)"
+)
 VERSION_SUFFIX_RE = re.compile(
     r"(?:[-_.])(dev|alpha|beta|pre|rc|post|p)(\d*)$", re.IGNORECASE
 )
@@ -46,6 +49,19 @@ class Package:
     version: str
     ebuild: Path
     slot: str = "0"
+
+
+@dataclass(frozen=True)
+class CommitSource:
+    name: str
+    version: str
+    ebuild: Path
+    upstream: Upstream
+    pinned_commit: str | None = None
+
+    @property
+    def is_live(self) -> bool:
+        return self.version == "9999"
 
 
 @dataclass(frozen=True)
@@ -126,6 +142,27 @@ def _upstreams_in_value(value: str, package_name: str) -> set[Upstream]:
     }
 
 
+def _snapshot_commit_urls(src_uri: str) -> list[str]:
+    return [
+        url
+        for url in SOURCE_URL_RE.findall(src_uri)
+        if SNAPSHOT_COMMIT_RE.search(url)
+    ]
+
+
+def _pinned_commits(
+    snapshot_urls: list[str], upstream: Upstream
+) -> set[str]:
+    commits: set[str] = set()
+    for url in snapshot_urls:
+        if _upstream_from_url(url) != upstream:
+            continue
+        match = SNAPSHOT_COMMIT_RE.search(url)
+        if match is not None:
+            commits.add(match.group(1).lower())
+    return commits
+
+
 def _metadata_upstreams(metadata: str) -> set[Upstream]:
     upstreams: set[Upstream] = set()
     for remote_type, raw_project in REMOTE_ID_RE.findall(metadata):
@@ -146,6 +183,11 @@ def find_upstream(
     )
     sources = _upstreams_in_value(
         assignment_value(ebuild_text, "SRC_URI"), package_name
+    )
+    sources.update(
+        _upstreams_in_value(
+            assignment_value(ebuild_text, "EGIT_REPO_URI"), package_name
+        )
     )
     metadata = _metadata_upstreams(metadata_text)
 
@@ -283,6 +325,7 @@ def discover_packages(
             else ""
         )
         ebuild_text = ebuild.read_text(encoding="utf-8", errors="replace")
+        src_uri = assignment_value(ebuild_text, "SRC_URI")
         upstream, issue = find_upstream(
             ebuild_text, metadata_text, package_name
         )
@@ -290,6 +333,8 @@ def discover_packages(
             mapping_issues[package_name] = issue
         if upstream is None:
             without_upstream.add(package_name)
+            continue
+        if _pinned_commits(_snapshot_commit_urls(src_uri), upstream):
             continue
 
         slot = assignment_value(ebuild_text, "SLOT").split("/", maxsplit=1)[0]
@@ -316,6 +361,79 @@ def discover_packages(
         sorted(without_upstream),
         mapping_issues,
     )
+
+
+def discover_commit_sources(
+    root: Path,
+) -> tuple[list[CommitSource], list[str]]:
+    """Find live ebuilds and ebuilds pinned to a Git commit archive."""
+    sources: list[CommitSource] = []
+    issues: list[str] = []
+    snapshots_by_package_and_slot: dict[
+        tuple[str, str], list[CommitSource]
+    ] = {}
+
+    for ebuild in sorted(root.rglob("*.ebuild")):
+        relative_path = ebuild.relative_to(root)
+        package_name = ebuild.parent.name
+        if relative_path.parts[0] == "virtual" or package_name.endswith("-meta"):
+            continue
+
+        prefix = f"{package_name}-"
+        if not ebuild.stem.startswith(prefix):
+            continue
+        version = ebuild.stem[len(prefix):]
+        ebuild_text = ebuild.read_text(encoding="utf-8", errors="replace")
+        src_uri = assignment_value(ebuild_text, "SRC_URI")
+        is_live = version == "9999"
+        snapshot_urls = _snapshot_commit_urls(src_uri)
+        if not is_live and not snapshot_urls:
+            continue
+
+        metadata_path = ebuild.parent / "metadata.xml"
+        metadata_text = (
+            metadata_path.read_text(encoding="utf-8")
+            if metadata_path.exists()
+            else ""
+        )
+        upstream, issue = find_upstream(
+            ebuild_text, metadata_text, package_name
+        )
+        if upstream is None:
+            reason = issue or "no supported upstream detected"
+            issues.append(f"{package_name} ({ebuild.name}): {reason}")
+            continue
+
+        if is_live:
+            sources.append(
+                CommitSource(package_name, version, ebuild, upstream)
+            )
+            continue
+
+        pinned_commits = _pinned_commits(snapshot_urls, upstream)
+        if not pinned_commits:
+            continue
+        if len(pinned_commits) != 1:
+            issues.append(
+                f"{package_name} ({ebuild.name}): expected one pinned "
+                "Git commit in SRC_URI"
+            )
+            continue
+
+        slot = assignment_value(ebuild_text, "SLOT").split("/", maxsplit=1)[0]
+        source = CommitSource(
+            package_name, version, ebuild, upstream, next(iter(pinned_commits))
+        )
+        snapshots_by_package_and_slot.setdefault(
+            (package_name, slot or "0"), []
+        ).append(source)
+
+    for snapshots in snapshots_by_package_and_slot.values():
+        sources.append(
+            max(snapshots, key=lambda source: version_sort_key(source.version))
+        )
+    sources.sort(key=lambda source: (source.name, source.version))
+    return sources, sorted(issues)
 
 
 def release_for_package(
@@ -409,8 +527,9 @@ def markdown_report(
         "",
         (
             "Gentoo `-rN` revisions are ignored for version comparison. "
-            "Live `9999` ebuilds, virtual packages, and `-meta` packages "
-            "are skipped."
+            "Virtual packages and `-meta` packages are skipped. Live "
+            "`9999` ebuilds and fixed-commit source archives are checked "
+            "separately below."
         ),
         "",
         f"## Updates available ({len(updates)})",

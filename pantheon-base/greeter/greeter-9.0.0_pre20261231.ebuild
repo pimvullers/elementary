@@ -7,9 +7,9 @@ inherit gnome2 meson vala
 
 DESCRIPTION="LightDM Greeter for Pantheon"
 HOMEPAGE="https://github.com/elementary/greeter"
-SRC_URI="https://github.com/elementary/greeter/archive/4afbb93fd655ea2f5eafc090764147641ea6b521.tar.gz -> ${P}.tar.gz"
+SRC_URI="https://github.com/elementary/greeter/archive/957a492346773b9e213350e90cfadd04047e4f8e.tar.gz -> ${P}.tar.gz"
 
-S="${WORKDIR}/greeter-4afbb93fd655ea2f5eafc090764147641ea6b521"
+S="${WORKDIR}/greeter-957a492346773b9e213350e90cfadd04047e4f8e"
 
 LICENSE="GPL-3"
 SLOT="0"

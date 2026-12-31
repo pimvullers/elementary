@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check package releases from supported upstream hosting platforms."""
+"""Check releases and source commits from supported upstream hosts."""
 
 from update_checker.cli import main
 
