@@ -18,10 +18,11 @@ KEYWORDS=""
 RDEPEND="
 	!pantheon-base/settings-applications:0
 	dev-libs/glib:2
-	dev-libs/granite:7
+	>=dev-libs/granite-7.8.0:7
 	pantheon-base/settings:3
 	gui-libs/gtk:4
-	sys-apps/flatpak
+	>=gui-libs/libadwaita-1.4:1
+	>=sys-apps/flatpak-1.1.2
 "
 DEPEND="${RDEPEND}
 	$(vala_depend)

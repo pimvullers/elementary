@@ -29,6 +29,12 @@ DEPEND="${RDEPEND}
 
 src_prepare() {
 	eapply_user
-	eapply "${FILESDIR}/${PN}-8.0.2_drop_zeitgeist.patch"
 	vala_setup
+}
+
+src_configure() {
+	local emesonargs=(
+		-Dzeitgeist=disabled
+	)
+	meson_src_configure
 }

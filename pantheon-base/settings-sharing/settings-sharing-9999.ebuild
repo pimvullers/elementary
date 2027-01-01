@@ -18,7 +18,8 @@ RDEPEND="
 	dev-libs/glib:2
 	dev-libs/granite:7
 	pantheon-base/settings:3
-	gui-libs/gtk:4
+	>=gui-libs/gtk-4.10:4
+	>=gui-libs/libadwaita-1.4:1
 "
 DEPEND="${RDEPEND}
 	$(vala_depend)

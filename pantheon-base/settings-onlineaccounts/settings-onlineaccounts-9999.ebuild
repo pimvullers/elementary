@@ -17,11 +17,11 @@ KEYWORDS=""
 
 RDEPEND="
 	dev-libs/glib:2
-	dev-libs/granite:7
+	>=dev-libs/granite-7.1.0:7
 	pantheon-base/settings:3
-	gnome-extra/evolution-data-server
+	>=gnome-extra/evolution-data-server-3.45.1[vala]
 	gui-libs/gtk:4
-	gui-libs/libadwaita:1
+	>=gui-libs/libadwaita-1.4:1
 "
 DEPEND="${RDEPEND}
 	$(vala_depend)

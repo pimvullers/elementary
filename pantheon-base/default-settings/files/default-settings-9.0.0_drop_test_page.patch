@@ -1,0 +1,15 @@
+--- a/meson.build
++++ b/meson.build
+@@ -23,12 +23,6 @@
+     install_dir: sysconfdir / 'sudoers.d'
+ )
+ 
+-# CUPS Printing testpage
+-install_data(
+-    'cups/default-testpage.pdf',
+-    install_dir: datadir / 'cups' / 'data'
+-)
+-
+ # So SessionInstaller can have an Icon
+ install_data(
+     'sessioninstaller/sessioninstaller.desktop',

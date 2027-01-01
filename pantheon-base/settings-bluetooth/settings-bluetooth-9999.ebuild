@@ -16,10 +16,10 @@ KEYWORDS=""
 
 RDEPEND="
 	dev-libs/glib:2
-	dev-libs/granite:7
+	>=dev-libs/granite-7.4.0:7
 	pantheon-base/settings:3
 	gui-libs/gtk:4
-	gui-libs/libadwaita:1
+	>=gui-libs/libadwaita-1.4:1
 	>=pantheon-base/bluetooth-daemon-1.1.0
 "
 DEPEND="${RDEPEND}

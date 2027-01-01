@@ -3,7 +3,8 @@
 
 EAPI=8
 
-inherit git-r3 gnome2 meson
+MESON_MIN_VER=1.3.0
+inherit git-r3 systemd gnome2 meson
 
 DESCRIPTION="Default settings for the Pantheon Desktop Environment"
 HOMEPAGE="https://github.com/elementary/default-settings"
@@ -14,6 +15,7 @@ SRC_URI=""
 LICENSE="GPL-2+"
 SLOT="0"
 KEYWORDS=""
+IUSE="systemd"
 
 RDEPEND="
 	x11-themes/elementary-icons-theme
@@ -26,17 +28,21 @@ RDEPEND="
 	sys-apps/dbus
 	sys-auth/polkit
 	sys-apps/accountsservice
+	systemd? (
+		sys-apps/flatpak
+		sys-apps/systemd
+	)
 "
 
 src_prepare() {
 	eapply_user
-
-	eapply "${FILESDIR}/6.0.0-drop_test_page.patch"
+	eapply "${FILESDIR}/default-settings-9.0.0_drop_test_page.patch"
 }
 
 src_configure() {
 	local emesonargs=(
 		-Dappcenter-flatpak=false
+		-Dsystemdsystemunitdir=$(usex systemd $(systemd_get_systemunitdir) no)
 	)
 	meson_src_configure
 }

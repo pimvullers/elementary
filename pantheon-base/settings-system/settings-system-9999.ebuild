@@ -16,9 +16,9 @@ KEYWORDS=""
 IUSE="systemd"
 
 RDEPEND="
-	dev-libs/glib:2
+	>=dev-libs/glib-2.64:2
 	sys-apps/fwupd[introspection]
-	dev-libs/appstream[vala]
+	>=dev-libs/appstream-0.12.10[vala]
 	pantheon-base/settings:3
 	dev-libs/granite:7
 	gui-libs/gtk:4

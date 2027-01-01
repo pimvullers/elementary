@@ -16,12 +16,13 @@ KEYWORDS=""
 
 RDEPEND="
 	dev-libs/glib:2
-	dev-libs/granite:7
+	>=dev-libs/granite-7.4.0:7
 	gnome-extra/nm-applet
-	net-misc/networkmanager[vala]
+	net-libs/libnma
+	>=net-misc/networkmanager-1.24[vala]
 	pantheon-base/settings:3
 	gui-libs/gtk:4
-	gui-libs/libadwaita:1
+	>=gui-libs/libadwaita-1.4:1
 "
 DEPEND="${RDEPEND}
 	$(vala_depend)
